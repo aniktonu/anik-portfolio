@@ -17,7 +17,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function home(){
  const groups=['Design','Development'];
  return `<div class="site">
-<header><a href="#top" class="logo">ANIK<sup>®</sup></a><nav><a href="#about">About</a><a href="#work">Selected work</a><a href="#experience">Experience</a></nav><div class="header-actions"><a class="cv-link" href="files/Anik-Hasan-Ahmed.pdf" target="_blank" rel="noreferrer">View CV ↗</a><a class="talk" href="mailto:aniktonu@gmail.com">Let’s talk ↗</a></div></header>
+<header><a href="#top" class="logo">ANIK<sup>®</sup></a><nav><a href="#about">About</a><a href="#work">Selected work</a><a href="#experience">Experience</a></nav><div class="header-actions"><a class="cv-link" href="files/Anik-Hasan-Ahmed.pdf" target="_blank" rel="noreferrer">View CV ↗</a><a class="talk" href="#contact">Let’s talk ↗</a></div></header>
 <main>
 <section class="hero" id="top"><div class="hero-title"><p>Hello, I’m Anik Hasan</p><h1>I make <em>useful</em><br>digital things.</h1></div><div class="hero-foot"><p>UI/UX designer with a developer’s mind—turning rough ideas into clear interfaces, design systems and WordPress builds.</p><a href="#work" class="circle">View work<br><b>↓</b></a></div><figure class="hero-portrait"><img src="images/anik-hero.png" alt="Anik Hasan, designer and developer"></figure><i class="glow"></i></section>
 <section class="section about" id="about">${label('01','Profile / About')}<div class="about-grid"><p class="statement">I bridge the gap between a good-looking screen and a product that actually <i>ships.</i></p><div class="bio"><p>Based in Bangladesh, I design responsive websites, apps and data-heavy interfaces in Figma, then bring them to life with WordPress, Bricks and custom front-end code.</p><p>My process starts with the real problem—not the screen. I like clear systems, thoughtful details and handoffs that leave no guesswork.</p><small><i></i> Available for select projects</small></div></div>
@@ -28,7 +28,7 @@ ${groups.map((type,index)=>`<div class="work-group"><div class="group-title"><sp
 </div></section>
 <section class="section experience" id="experience">${label('03','History / Experience')}<div class="exp-grid"><div><h2>Work, learn,<br>repeat.</h2><p>Always curious. Always checking the final output.</p></div><div class="roles">${roles.map(r=>`<article><small>${r[0]}</small><div><h3>${r[1]}</h3><b>Intellier Limited</b><p>${r[2]}</p></div></article>`).join('')}<article><small>2013 — 2018</small><div><h3>BSc in CSSE</h3><b>American International University-Bangladesh</b></div></article></div></div></section>
 </main>
-<footer><div class="footer-label"><span>04 / Contact</span><span>Have an idea?</span></div><div class="footer-title"><p>Let’s make it</p><a href="mailto:aniktonu@gmail.com">happen.<sup>↗</sup></a></div><div class="details"><div><small>Write me</small><a href="mailto:aniktonu@gmail.com">aniktonu@gmail.com</a><a href="tel:+8801319078897">+88 013 190 788 97</a></div><div><small>Find me</small><a href="https://www.linkedin.com/in/anik-ah/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://dribbble.com/aniktonu" target="_blank" rel="noreferrer">Dribbble ↗</a></div><a href="#top">Back to top ↑</a></div><p class="copy">© ${new Date().getFullYear()} Anik Hasan Ahmed · Designed with intent</p></footer></div>`;
+<footer id="contact"><div class="footer-label"><span>04 / Contact</span><span>Have an idea?</span></div><div class="footer-title"><p>Let’s make it</p><a href="mailto:aniktonu@gmail.com">happen.<sup>↗</sup></a></div><div class="details"><div><small>Write me</small><a href="mailto:aniktonu@gmail.com">aniktonu@gmail.com</a><a href="tel:+8801319078897">+88 013 190 788 97</a></div><div><small>Find me</small><a href="https://www.linkedin.com/in/anik-ah/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://dribbble.com/aniktonu" target="_blank" rel="noreferrer">Dribbble ↗</a></div><a href="#top">Back to top ↑</a></div><p class="copy">© ${new Date().getFullYear()} Anik Hasan Ahmed · Designed with intent</p></footer></div>`;
 }
 function casePage(p){
  const idx=projects.findIndex(x=>x.id===p.id),next=projects[(idx+1)%projects.length],labels=['Desktop overview','Responsive screen','Interface detail'];
@@ -39,7 +39,23 @@ function render(){
  document.getElementById('app').innerHTML=p?casePage(p):home();
  window.scrollTo(0,0);
 }
+function scrollToHash(){
+ const id=location.hash.slice(1);
+ if(!id)return;
+ document.getElementById(id)?.scrollIntoView();
+}
 document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href^="#"]');
+ if(link){
+  const id=link.hash.slice(1);
+  const target=id?document.getElementById(id):null;
+  if(target){
+   e.preventDefault();
+   history.pushState(null,'',link.hash);
+   target.scrollIntoView({behavior:'smooth'});
+   return;
+  }
+ }
  const btn=e.target.closest('[data-gallery]');
  if(!btn)return;
  const p=projects.find(x=>location.hash===`#project/${x.id}`); if(!p)return;
@@ -48,5 +64,14 @@ document.addEventListener('click',e=>{
  overlay.innerHTML=`<button type="button" aria-label="Close image">Close ×</button><div class="lightbox-demo ${p.color}"><i>${p.n} / 0${i+1}</i><strong>${p.title}</strong><small>${labels[i]} · Demo image slot</small></div>`;
  overlay.addEventListener('click',()=>overlay.remove());overlay.querySelector('.lightbox-demo').addEventListener('click',e=>e.stopPropagation());document.body.appendChild(overlay);
 });
-window.addEventListener('hashchange',render);
+window.addEventListener('hashchange',()=>{
+ const target=location.hash.slice(1)?document.getElementById(location.hash.slice(1)):null;
+ if(target){
+  target.scrollIntoView();
+  return;
+ }
+ render();
+ requestAnimationFrame(scrollToHash);
+});
 render();
+requestAnimationFrame(scrollToHash);
