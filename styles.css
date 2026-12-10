@@ -104,5 +104,10 @@ h1{font-size:clamp(2.6rem,9vw,4.6rem)}
 .hero-portrait{width:clamp(220px,min(32vw,calc((.92*(100svh - 84px) - 164px)/1.08)),490px)}
 }
 
-/* Project card button: same hover as footer links */
-.view-cue{transition:transform .2s,box-shadow .2s,background .2s,color .2s,opacity .25s}.project .view-cue:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--acid);background:var(--paper);color:var(--ink)}.project .view-cue:active{transform:translate(0,0);box-shadow:2px 2px 0 var(--acid)}
+/* Real images: keep each image's own ratio, never crop (gallery + fullscreen) */
+.gallery-grid{align-items:start}
+.gallery-item .gallery-demo.gallery-real{height:auto;display:block;padding:0;overflow:visible;background:#1d1d1b}
+.gallery-real img{display:block;width:100%;height:auto;max-height:88vh;object-fit:contain;background:#1d1d1b}
+.lightbox-demo.gallery-real{width:auto;height:auto;max-width:92vw;max-height:88vh;display:block;padding:0;overflow:visible;background:none}
+.lightbox-demo.gallery-real img{width:auto;height:auto;max-width:92vw;max-height:86vh;object-fit:contain;display:block;margin:auto}
+.visual-shot,.case-shot{height:auto;object-fit:fill}
