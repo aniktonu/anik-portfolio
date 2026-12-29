@@ -51,3 +51,7 @@ Replace the PDF in `public/cv/` and keep the same file name.
 ## Day and night screens
 
 If a project's website has a dark mode, add `cover-night.webp` next to `cover.webp` in `public/projects/<slug>/`, at the same size. The screen then changes with the site's mode. `design.webp` is the same page in Figma. The home page uses the one from Team Pharmaceuticals.
+
+## Drawn covers
+
+The home page uses a drawing for each project, from `components/art.tsx`. To add one, write a drawing on an 800 x 500 board, keep the subject in the middle, and add it to the list at the bottom of that file with the project slug. Real screens stay in each case study.

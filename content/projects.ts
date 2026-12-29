@@ -7,10 +7,6 @@ export type Project = {
   /** What Anik did, in a few words. */
   did: "Design" | "Build" | "Design and build" | "Co-design";
   summary: string;
-  /** Color of the cover shown until a cover image is added. */
-  tone: "blue" | "navy" | "sky";
-  /** The large projects at the top of the home page, in this order. */
-  featured?: boolean;
   /** The project's own page. */
   caseStudy: {
     intro: string;
@@ -24,11 +20,9 @@ const figma = "https://www.figma.com/proto/";
 export const projects: Project[] = [
   {
     slug: "team-developers",
-    featured: true,
     name: "Team Developers",
     did: "Design and build",
     summary: "A real estate website where buyers can compare projects and landowners can offer their land.",
-    tone: "sky",
     caseStudy: {
       intro: "A real estate website in Dhaka that I designed and built in 2025, and am now rebuilding.",
       facts: [
@@ -47,11 +41,9 @@ export const projects: Project[] = [
   },
   {
     slug: "team-pharmaceuticals",
-    featured: true,
     name: "Team Pharmaceuticals",
     did: "Design and build",
     summary: "The company’s first website. I started with no old site and no documents, then researched, wrote, designed and built all 14 pages.",
-    tone: "navy",
     caseStudy: {
       intro: "The company’s first website, taken from a conversation to a live site.",
       facts: [
@@ -71,11 +63,9 @@ export const projects: Project[] = [
   },
   {
     slug: "nidle",
-    featured: true,
     name: "Nidle Smart Factory",
     did: "Design",
     summary: "A web application for garment factories. It grew from 5 pages to more than 20, with one component library holding it together.",
-    tone: "blue",
     caseStudy: {
       intro: "A web application for the ready-made garment industry, covering production, quality, IoT devices and factory data.",
       facts: [
@@ -98,7 +88,6 @@ export const projects: Project[] = [
     name: "Government Website and Admin System",
     did: "Co-design",
     summary: "A Bangla public website of more than 40 pages, and the admin system that runs it.",
-    tone: "navy",
     caseStudy: {
       intro: "A public website for a government agency in Bangladesh, and the admin system its staff use to update it. I designed it with one other designer.",
       facts: [
@@ -121,7 +110,6 @@ export const projects: Project[] = [
     name: "Medicine Reminder",
     did: "Design",
     summary: "A mobile app for doses, prescriptions and doctor appointments.",
-    tone: "sky",
     caseStudy: {
       intro: "A mobile app for Team Pharmaceuticals that helps people take the right medicine at the right time.",
       facts: [
@@ -143,7 +131,6 @@ export const projects: Project[] = [
     name: "East West University",
     did: "Co-design",
     summary: "A university website of more than 20 pages.",
-    tone: "navy",
     caseStudy: {
       intro: "A university website with a main landing page, and a separate landing page for each department.",
       facts: [
@@ -165,7 +152,6 @@ export const projects: Project[] = [
     name: "Team Security Services",
     did: "Design and build",
     summary: "A security company’s website. I did half of the Figma design, then built it in WordPress.",
-    tone: "blue",
     caseStudy: {
       intro: "A company website for a security services provider in Bangladesh.",
       facts: [
@@ -185,7 +171,6 @@ export const projects: Project[] = [
     name: "Campaign Management System",
     did: "Design",
     summary: "Eight connected modules for web, tablet and mobile.",
-    tone: "blue",
     caseStudy: {
       intro: "A system for running marketing campaigns, designed for web, tablet and mobile.",
       facts: [
@@ -203,5 +188,3 @@ export const projects: Project[] = [
   },
 ];
 
-export const featured = projects.filter((p) => p.featured);
-export const moreWork = projects.filter((p) => !p.featured);

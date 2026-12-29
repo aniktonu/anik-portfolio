@@ -26,7 +26,6 @@ function describe(file: string) {
 /**
  * Finds a project's images when the site is built.
  * page-design.*, page-live.* and page-phone.* are whole pages for the "Figma to live" section.
- * wide.* replaces the cover on the home page, for a screen that is wider than 16:10.
  * cover.* is the large picture. design.* is the same page in Figma. cover-night.* is used in night mode. Every other image goes in the gallery, in name order.
  */
 export function projectImages(slug: string, name: string) {
@@ -39,7 +38,6 @@ export function projectImages(slug: string, name: string) {
     const file = pages.find((f) => f.toLowerCase().startsWith(`page-${kind}`));
     return file ? read(folder, file, `${name}: ${alt}`) : null;
   };
-  const wide = files.find((f) => /^wide\./i.test(f));
   const night = files.find((f) => /^cover-night\./i.test(f));
   const design = files.find((f) => /^design\./i.test(f));
   return {
@@ -49,11 +47,10 @@ export function projectImages(slug: string, name: string) {
       live: page("live", "the live website"),
       phone: page("phone", "the live website on a phone"),
     },
-    wide: wide ? read(folder, wide, `${name} screen`) : null,
     night: night ? read(folder, night, `${name} cover in night mode`) : null,
     cover: cover ? read(folder, cover, `${name} cover`) : null,
     gallery: files
-      .filter((f) => f !== cover && f !== night && f !== wide && f !== design && !pages.includes(f))
+      .filter((f) => f !== cover && f !== night && f !== design && !pages.includes(f))
       .map((f) => ({ ...read(folder, f, `${name}: ${describe(f)}`), caption: describe(f) })),
   };
 }

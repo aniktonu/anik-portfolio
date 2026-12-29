@@ -1,8 +1,9 @@
 import type { Project } from "@/content/projects";
 import { projectImages } from "@/lib/images";
+import { Art } from "./art";
 import { ThemedImage } from "./themed-image";
 
-/** The project's cover image, or its name on a color until an image is added. */
+/** The project's cover image, or its drawing until an image is added. */
 export function Cover({
   project,
   preload = false,
@@ -21,9 +22,5 @@ export function Cover({
       </div>
     );
   }
-  return (
-    <div aria-hidden className={`cover tone-${project.tone} @container flex aspect-16/10 items-end overflow-hidden p-[5%]`}>
-      <span className="wide text-[10cqi] leading-[0.95] font-semibold tracking-[-0.04em]">{project.name}</span>
-    </div>
-  );
+  return <div className="cover relative aspect-16/10 overflow-hidden"><Art slug={project.slug} /></div>;
 }

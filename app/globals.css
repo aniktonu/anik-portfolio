@@ -11,6 +11,7 @@
   --accent: #1d4fd7;
   --on-accent: #ffffff;
   --glow: #ffffff;
+  --soft-bg: #efeee9;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -22,6 +23,7 @@
   --accent: #8fb0ff;
   --on-accent: #10141f;
   --glow: #3b3f47;
+  --soft-bg: #202328;
 }
 
 @theme inline {
@@ -67,11 +69,6 @@ body { background: var(--page); color: var(--ink); -webkit-font-smoothing: antia
 
 /* Day and night versions of a screen */
 :root[data-theme="dark"] .only-day, :root:not([data-theme="dark"]) .only-night { display: none; }
-
-/* Project covers without an image */
-.tone-blue { background: #1d4fd7; color: #ffffff; }
-.tone-navy { background: #0f1b3d; color: #dfe8ff; }
-.tone-sky { background: #bcd0ff; color: #0f1b3d; }
 
 /* Buttons and links */
 @layer components {
@@ -183,34 +180,59 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
 
 .open { overflow: hidden; border-radius: 0.75rem; }
 
-/*
- * Selected work: one quiet background, so the color comes from the screens.
- * On computers each project, with its text, is exactly one screen tall.
- */
-.work-title { scroll-margin-top: -0.5rem; }
-.work { position: relative; display: grid; gap: 1rem; }
-.work-title + .work { margin-top: 1.25rem; }
-.work + .work { margin-top: 6rem; }
-.work-screen { overflow: hidden; border-radius: 0.75rem; }
-.work-name { margin-top: 0.5rem; font-size: clamp(2.2rem, 5vw, 5rem); font-weight: 600; line-height: 1; letter-spacing: -0.045em; }
+/* Selected work: drawn covers on a softer background (components/art.tsx) */
+.soft { background: var(--soft-bg); }
+.works { display: grid; gap: 3.5rem 2rem; margin-top: clamp(2.5rem, 4vw, 4rem); }
+.work { position: relative; }
+.work-art { overflow: hidden; border-radius: 0.75rem; aspect-ratio: 16 / 10; }
+.art { display: block; width: 100%; height: 100%; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.group:hover .art { transform: scale(1.03); }
+@media (min-width: 40rem) { .works { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 64rem) {
-  .work {
-    --used: 4.25rem; /* the header */
-    --name: min(5vw, 10svh, 5rem);
-    grid-template-columns: min(100% - 18rem, (100svh - var(--used) - var(--name) - 6.5rem) * var(--shape)) minmax(0, 1fr);
-    align-content: center;
-    column-gap: 2.5rem;
-    row-gap: 1.5rem;
-    height: calc(100svh - var(--used));
-    min-height: 26rem;
-  }
-  .work-title + .work { --used: 8.5rem; margin-top: 0; }
-  .work + .work { margin-top: 0; }
-  .work-text { grid-area: 1 / 2; align-self: end; }
-  .work-name { grid-area: 2 / 1 / auto / -1; margin: 0; font-size: var(--name); white-space: nowrap; }
+  .works { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 4.5rem; }
+  .work { grid-column: span 3; }
+  .work:nth-child(1), .work:nth-child(4) { grid-column: span 7; }
+  .work:nth-child(2), .work:nth-child(3) { grid-column: span 5; }
+  .work:nth-child(-n + 4) .work-art { aspect-ratio: auto; height: clamp(20rem, 33vw, 31rem); }
+  .work:nth-child(n + 5) .work-art { aspect-ratio: 4 / 3; }
 }
-.more-first .cover { aspect-ratio: 16 / 10; }
-@media (min-width: 48rem) { .more-first .cover { aspect-ratio: 2 / 1; } }
+
+/* The building follows the site: day outside by day, lit windows by night */
+.art-home .sky { fill: #c9dbe2; }
+.art-home .sun { fill: #f2b84b; }
+.art-home .far { fill: #b3c9d1; }
+.art-home .wall { fill: #fbf7ee; }
+.art-home .slab { fill: #e2d4bd; }
+.art-home .core { fill: #a9694a; }
+.art-home .window { fill: #7d9dab; }
+.art-home .plant { fill: #6f8f69; }
+.art-home .ground { fill: #9db095; }
+[data-theme="dark"] .art-home .sky { fill: #2b3954; }
+[data-theme="dark"] .art-home .sun { fill: #f3ead3; }
+[data-theme="dark"] .art-home .far { fill: #364664; }
+[data-theme="dark"] .art-home .wall { fill: #4a5674; }
+[data-theme="dark"] .art-home .slab { fill: #69748f; }
+[data-theme="dark"] .art-home .core { fill: #8f5a41; }
+[data-theme="dark"] .art-home .window { fill: #f6c768; }
+[data-theme="dark"] .art-home .window.off { fill: #35415d; }
+[data-theme="dark"] .art-home .plant { fill: #4a6a5c; }
+[data-theme="dark"] .art-home .ground { fill: #22304a; }
+
+/* Small movements inside the drawings on hover */
+.part-left, .part-right, .needle, .rise-sun, .layer, .line, .floor { transform-box: fill-box; }
+.part-left, .part-right, .needle, .rise-sun, .layer, .line { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 25ms); }
+.group:hover .part-left { transform: translateX(-26px); }
+.group:hover .part-right { transform: translateX(26px); }
+.group:hover .needle { transform: translate(34px, -16px); }
+.group:hover .rise-sun { transform: translateY(-34px); }
+.line { transform-origin: 0 50%; }
+.group:hover .line { transform: scaleX(0.72); }
+.layer { transform-origin: 50% 50%; }
+.group:hover .layer { transform: scale(1.05); }
+.art .hand-hour, .art .hand-minute, .art .orbit { transform-box: view-box; transform-origin: 400px 250px; transition: transform 1.1s cubic-bezier(0.4, 0, 0.2, 1); }
+.group:hover .hand-minute { transform: rotate(180deg); }
+.group:hover .hand-hour { transform: rotate(15deg); }
+.group:hover .orbit { transform: rotate(45deg); }
 
 /* The four steps. The line fills from step 1 to step 4 as you scroll. */
 .process { position: relative; display: grid; gap: 2rem; margin-top: 2.75rem; }
@@ -336,11 +358,11 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
     .open { animation: open linear both; animation-timeline: view(); animation-range: entry 10% cover 38%; }
     @keyframes open { from { clip-path: inset(14% 9% round 1.5rem); } to { clip-path: inset(0 round 0.75rem); } }
 
-    /* Each screen opens to full width, while the picture inside settles into place */
-    .work-screen { view-timeline: --screen; animation: widen linear both; animation-timeline: --screen; animation-range: entry 0% cover 42%; }
-    .work-screen .cover { animation: settle linear both; animation-timeline: --screen; animation-range: entry 0% cover 50%; }
-    @keyframes widen { from { clip-path: inset(6% 12% round 2rem); } to { clip-path: inset(0 round 0.75rem); } }
-    @keyframes settle { from { transform: scale(1.14); } to { transform: none; } }
+    /* Covers open, and the building goes up floor by floor */
+    .work-art { animation: open linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+    .floor { animation: build-floor linear both; animation-timeline: --cover; animation-range: entry calc(20% + var(--i) * 8%) entry calc(40% + var(--i) * 8%); }
+    .work-art { view-timeline: --cover; }
+    @keyframes build-floor { from { opacity: 0; transform: translateY(-40px); } }
 
     .process { view-timeline: --process; }
     .process li::after { animation: fill-down linear both; animation-timeline: --process; animation-range: cover calc(18% + var(--at) * 9%) cover calc(27% + var(--at) * 9%); }
