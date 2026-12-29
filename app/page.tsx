@@ -100,7 +100,7 @@ export default function Home() {
         {journeys.map((j) => <Journey key={j.slug} {...j} pages={projectImages(j.slug, j.name).pages} />)}
       </section>
 
-      <section id="skills" className="mt-28 sm:mt-44">
+      <section id="skills" className="overflow-x-clip mt-28 sm:mt-44">
         <div className="skills">
           <div className="skills-stage wrap">
             <h2 className="title max-w-[16ch]">Two skills, one person</h2>
