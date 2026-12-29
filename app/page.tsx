@@ -57,7 +57,7 @@ export default function Home() {
         <div className="wrap py-20 sm:py-28">
           <h2 className="title">Selected work</h2>
           <div className="works">
-            {projects.map((p) => (
+            {projects.filter((p) => p.onHome !== false).map((p) => (
               <article key={p.slug} className="work group">
                 <div className="work-art"><Thumb project={p} sizes="(min-width: 1024px) 56vw, (min-width: 640px) 60vw, 110vw" /></div>
                 <h3 className="heading mt-5">

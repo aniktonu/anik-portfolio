@@ -7,6 +7,8 @@ export type Project = {
   /** What Anik did, in a few words. */
   did: "Design" | "Build" | "Design and build" | "Co-design";
   summary: string;
+  /** Set to false to keep a project off the home page. Its own page stays. */
+  onHome?: false;
   /** The project's own page. */
   caseStudy: {
     intro: string;
@@ -171,6 +173,8 @@ export const projects: Project[] = [
     name: "Campaign Management System",
     did: "Design",
     summary: "Eight connected modules for web, tablet and mobile.",
+    // No screens can be shown yet, so it is not on the home page.
+    onHome: false,
     caseStudy: {
       intro: "A system for running marketing campaigns, designed for web, tablet and mobile.",
       facts: [
