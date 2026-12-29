@@ -9,8 +9,8 @@ export type Project = {
   summary: string;
   /** Color of the cover shown until a cover image is added. */
   tone: "blue" | "navy" | "sky";
-  /** The large projects at the top of the home page. */
-  featured?: boolean;
+  /** The large projects at the top of the home page, with their background in day and night mode. */
+  featured?: { day: string; night: string };
   /** The project's own page. */
   caseStudy: {
     intro: string;
@@ -23,8 +23,31 @@ const figma = "https://www.figma.com/proto/";
 
 export const projects: Project[] = [
   {
+    slug: "team-developers",
+    featured: { day: "#ece3d6", night: "#2c251a" },
+    name: "Team Developers",
+    did: "Design and build",
+    summary: "A real estate website where buyers can compare projects and landowners can offer their land.",
+    tone: "sky",
+    caseStudy: {
+      intro: "A real estate website in Dhaka that I designed and built in 2025, and am now rebuilding.",
+      facts: [
+        { label: "My role", value: "Design and build of the 2025 site, redesign and rebuild of the new one" },
+        { label: "Tools", value: "Figma, WordPress, Elementor Pro" },
+        { label: "New site, in progress", value: "new.tdl.com.bd", href: "https://new.tdl.com.bd/" },
+        { label: "2025 site", value: "tdl.com.bd", href: "https://tdl.com.bd/" },
+      ],
+      sections: [
+        { title: "The problem", text: ["The company speaks to two groups: people looking for a home, and landowners who may want to build with them. The site had to serve both without confusing either."] },
+        { title: "What I did", text: ["I designed and built the first site, with custom post types, map popups, on-page SEO and schema.", "Now I’m rebuilding it with a simpler setup: the Hello Elementor theme and Elementor Pro. Buyers can see each project’s size, handover year and availability at a glance. Landowners get their own short form.", "I started the new version from a simple Figma design and refined the details while building."] },
+        { title: "What’s on the new site so far", list: ["Current and completed projects", "A section that takes visitors inside a home as they scroll", "Project locations with directions", "A landowner enquiry form", "Light and dark mode, through the plugin I made for Team Pharmaceuticals"] },
+        { title: "Result", text: ["The new site is online while I finish it."] },
+      ],
+    },
+  },
+  {
     slug: "team-pharmaceuticals",
-    featured: true,
+    featured: { day: "#d3e6e5", night: "#0c3339" },
     name: "Team Pharmaceuticals",
     did: "Design and build",
     summary: "The company’s first website. I started with no old site and no documents, then researched, wrote, designed and built all 14 pages.",
@@ -48,7 +71,7 @@ export const projects: Project[] = [
   },
   {
     slug: "nidle",
-    featured: true,
+    featured: { day: "#d6e4f3", night: "#122c4a" },
     name: "Nidle Smart Factory",
     did: "Design",
     summary: "A web application for garment factories. It grew from 5 pages to more than 20, with one component library holding it together.",
@@ -67,29 +90,6 @@ export const projects: Project[] = [
         { title: "What I designed", list: ["Tables for large production and quality data", "Master data and employee profiles", "Views for IoT device and production data", "A Kanban board for tracking work", "Quality checks and defect tracking", "Firmware management for devices"] },
         { title: "Result", text: ["The design grew from 5 pages to more than 20 and stayed consistent."] },
         { title: "What I learned", text: ["Good documents still need interpretation. Deciding what a written requirement means on screen is most of the design work."] },
-      ],
-    },
-  },
-  {
-    slug: "team-developers",
-    featured: true,
-    name: "Team Developers",
-    did: "Design and build",
-    summary: "A real estate website where buyers can compare projects and landowners can offer their land.",
-    tone: "sky",
-    caseStudy: {
-      intro: "A real estate website in Dhaka that I designed and built in 2025, and am now rebuilding.",
-      facts: [
-        { label: "My role", value: "Design and build of the 2025 site, redesign and rebuild of the new one" },
-        { label: "Tools", value: "Figma, WordPress, Elementor Pro" },
-        { label: "New site, in progress", value: "new.tdl.com.bd", href: "https://new.tdl.com.bd/" },
-        { label: "2025 site", value: "tdl.com.bd", href: "https://tdl.com.bd/" },
-      ],
-      sections: [
-        { title: "The problem", text: ["The company speaks to two groups: people looking for a home, and landowners who may want to build with them. The site had to serve both without confusing either."] },
-        { title: "What I did", text: ["I designed and built the first site, with custom post types, map popups, on-page SEO and schema.", "Now I’m rebuilding it with a simpler setup: the Hello Elementor theme and Elementor Pro. Buyers can see each project’s size, handover year and availability at a glance. Landowners get their own short form.", "I started the new version from a simple Figma design and refined the details while building."] },
-        { title: "What’s on the new site so far", list: ["Current and completed projects", "A section that takes visitors inside a home as they scroll", "Project locations with directions", "A landowner enquiry form", "Light and dark mode, through the plugin I made for Team Pharmaceuticals"] },
-        { title: "Result", text: ["The new site is online while I finish it."] },
       ],
     },
   },

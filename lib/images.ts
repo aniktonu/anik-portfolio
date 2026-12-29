@@ -25,19 +25,21 @@ function describe(file: string) {
 
 /**
  * Finds a project's images when the site is built.
- * cover.* is the large picture. design.* is the same page in Figma, for the drag line. Every other image goes in the gallery, in name order.
+ * cover.* is the large picture. design.* is the same page in Figma. cover-night.* is used in night mode. Every other image goes in the gallery, in name order.
  */
 export function projectImages(slug: string, name: string) {
   const folder = `projects/${slug}`;
   const dir = path.join(publicDir, folder);
   const files = existsSync(dir) ? readdirSync(dir).filter((f) => IMAGE.test(f)).sort() : [];
   const cover = files.find((f) => /^cover\./i.test(f));
+  const night = files.find((f) => /^cover-night\./i.test(f));
   const design = files.find((f) => /^design\./i.test(f));
   return {
     design: design ? read(folder, design, `${name}: the Figma design`) : null,
+    night: night ? read(folder, night, `${name} cover in night mode`) : null,
     cover: cover ? read(folder, cover, `${name} cover`) : null,
     gallery: files
-      .filter((f) => f !== cover && f !== design)
+      .filter((f) => f !== cover && f !== night && f !== design)
       .map((f) => ({ ...read(folder, f, `${name}: ${describe(f)}`), caption: describe(f) })),
   };
 }
@@ -45,10 +47,9 @@ export function projectImages(slug: string, name: string) {
 /**
  * Finds your photos in public/ when the site is built.
  * "portrait-cutout" (no background) or "portrait" goes at the top of the home page.
- * "portrait-drawing" is the same photo as a line drawing, for the design side.
  * "portrait-about" goes in About.
  */
-export function photo(name: "portrait-cutout" | "portrait-drawing" | "portrait-about"): SiteImage | null {
+export function photo(name: "portrait-cutout" | "portrait-about"): SiteImage | null {
   const file = readdirSync(publicDir).find((f) => IMAGE.test(f) && f.replace(IMAGE, "") === name);
   if (!file) return null;
   return read("", file, "Anik Hasan Ahmed");

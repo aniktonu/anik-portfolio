@@ -18,20 +18,32 @@ export const cvs = [
   { label: "UI/UX Designer and Web Developer", file: "/cv/Anik-Hasan-Ahmed-Designer-and-Web-Developer-CV.pdf" },
 ];
 
-export const steps = [
-  { title: "Understand", text: "The business team explained the product in documents. I read them module by module before opening Figma." },
-  { title: "Structure", text: "I sorted the features and data into pages and flows." },
-  { title: "Design", text: "I built a component library first, then designed each module with it." },
-  { title: "Refine", text: "Requirements changed as the product grew. Shared components kept old and new screens consistent." },
-  { title: "Hand over", text: "I prepared the screens for the developers. On WordPress projects, I do the build myself." },
+// One real project, step by step. The pictures are set in components/story.tsx.
+export const story = [
+  { title: "I design it in Figma", text: "The client had no old site and no documents. I researched the business, wrote the content, and designed the homepage and a 14-page website." },
+  { title: "I build it in WordPress", text: "I put each page together from containers and widgets, with custom post types that keep the content organized. The outlines show real blocks on the live page." },
+  { title: "It goes live", text: "The requirements changed many times, and the live homepage looks different from this Figma version. Near the end, the client asked for a dark mode, so I made a plugin for it with AI assistance." },
 ];
 
-export const capabilities = [
-  { title: "UI/UX design", text: "Websites, web apps, dashboards and mobile apps. Wireframes, prototypes and design systems in Figma." },
-  { title: "WordPress development", text: "Elementor Pro, custom post types, ACF and JetEngine. On-page SEO and speed optimization. I also made a day/dark mode plugin with AI assistance, and it runs on client sites." },
-  { title: "Requirements and documentation", text: "SRS documents, user manuals and website content." },
-  { title: "AI-assisted work", text: "Quick prototypes in Figma Make, help with CSS and JavaScript, and AI agents connected to WordPress." },
-  { title: "Also useful", text: "Basic IT support: Windows, Wi-Fi, IP cameras, printers and business email." },
+export const skills = [
+  {
+    title: "Design",
+    text: "I turn rough briefs into clear screens for websites, web apps, dashboards and mobile apps.",
+    list: ["Wireframes, user flows and prototypes", "Design systems with components and variables", "Responsive layouts", "Developer handoff"],
+    tools: "Figma, Figma Make",
+  },
+  {
+    title: "Development",
+    text: "I build designs as fast, easy to edit WordPress websites that match the Figma file.",
+    list: ["Elementor Pro and dynamic content", "Custom post types with ACF and JetEngine", "On-page SEO and speed optimization", "A day and dark mode plugin, made with AI assistance"],
+    tools: "WordPress, Elementor, HTML, CSS, basic JavaScript",
+  },
+];
+
+export const extras = [
+  { title: "Documentation", text: "SRS documents, user manuals and website content." },
+  { title: "AI-assisted work", text: "Quick prototypes, help with code, and AI agents connected to WordPress. I check everything myself." },
+  { title: "Basic IT support", text: "Windows, Wi-Fi, IP cameras, printers and business email." },
   { title: "Learning now", text: "React and Next.js. This website is my first project with them." },
 ];
 

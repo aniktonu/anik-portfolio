@@ -48,6 +48,6 @@ To give any element a cursor label, add `data-cursor="Your text"` to it.
 
 Replace the PDF in `public/cv/` and keep the same file name.
 
-## The drag line
+## Day and night screens
 
-To add the line to a project, put `design.webp` (the Figma screen) next to `cover.webp` (the live site) in `public/projects/<slug>/`. Use the same size for both, 16:10. The hero uses `portrait-cutout.webp` and `portrait-drawing.webp`, which must also be the same size.
+If a project's website has a dark mode, add `cover-night.webp` next to `cover.webp` in `public/projects/<slug>/`, at the same size. The screen then changes with the site's mode. `design.webp` is the same page in Figma. The home page uses the one from Team Pharmaceuticals.
