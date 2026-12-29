@@ -2,10 +2,10 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Cover } from "@/components/cover";
+import { Journey } from "@/components/journey";
 import { ScrollText } from "@/components/scroll-text";
-import { Story } from "@/components/story";
 import { featured, moreWork } from "@/content/projects";
-import { about, belief, cvs, experience, extras, site, skills, story } from "@/content/site";
+import { about, belief, cvs, experience, extras, journeys, site, skills } from "@/content/site";
 import { photo, projectImages } from "@/lib/images";
 
 const person = {
@@ -25,7 +25,6 @@ const delay = (seconds: number) => ({ "--d": `${seconds}s` }) as CSSProperties;
 export default function Home() {
   const portrait = photo("portrait-cutout");
   const aboutPhoto = photo("portrait-about");
-  const pharma = projectImages("team-pharmaceuticals", "Team Pharmaceuticals");
 
   return (
     <>
@@ -85,13 +84,13 @@ export default function Home() {
         </div>
       </section>
 
-      {pharma.design && pharma.cover && (
-        <section id="how" className="wrap mt-28 sm:mt-44">
+      <section id="how" className="mt-28 overflow-x-clip sm:mt-44">
+        <div className="wrap">
           <h2 className="title max-w-[17ch]">From a Figma file to a live website</h2>
-          <p className="lead mt-5 max-w-[46ch] text-soft">This is how I worked on Team Pharmaceuticals, from the first idea to launch.</p>
-          <Story steps={story} design={pharma.design} live={pharma.cover} />
-        </section>
-      )}
+          <p className="lead mt-5 max-w-[46ch] text-soft">Two real projects. I worked on the design and the build of both.</p>
+        </div>
+        {journeys.map((j) => <Journey key={j.slug} {...j} pages={projectImages(j.slug, j.name).pages} />)}
+      </section>
 
       <section id="skills" className="wrap mt-28 sm:mt-44">
         <h2 className="title max-w-[16ch]">Two skills, one person</h2>

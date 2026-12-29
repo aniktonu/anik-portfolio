@@ -25,6 +25,7 @@ function describe(file: string) {
 
 /**
  * Finds a project's images when the site is built.
+ * page-design.*, page-live.* and page-phone.* are whole pages for the "Figma to live" section.
  * cover.* is the large picture. design.* is the same page in Figma. cover-night.* is used in night mode. Every other image goes in the gallery, in name order.
  */
 export function projectImages(slug: string, name: string) {
@@ -32,14 +33,24 @@ export function projectImages(slug: string, name: string) {
   const dir = path.join(publicDir, folder);
   const files = existsSync(dir) ? readdirSync(dir).filter((f) => IMAGE.test(f)).sort() : [];
   const cover = files.find((f) => /^cover\./i.test(f));
+  const pages = files.filter((f) => /^page-(design|live|phone)\./i.test(f));
+  const page = (kind: string, alt: string) => {
+    const file = pages.find((f) => f.toLowerCase().startsWith(`page-${kind}`));
+    return file ? read(folder, file, `${name}: ${alt}`) : null;
+  };
   const night = files.find((f) => /^cover-night\./i.test(f));
   const design = files.find((f) => /^design\./i.test(f));
   return {
     design: design ? read(folder, design, `${name}: the Figma design`) : null,
+    pages: {
+      design: page("design", "the Figma design"),
+      live: page("live", "the live website"),
+      phone: page("phone", "the live website on a phone"),
+    },
     night: night ? read(folder, night, `${name} cover in night mode`) : null,
     cover: cover ? read(folder, cover, `${name} cover`) : null,
     gallery: files
-      .filter((f) => f !== cover && f !== night && f !== design)
+      .filter((f) => f !== cover && f !== night && f !== design && !pages.includes(f))
       .map((f) => ({ ...read(folder, f, `${name}: ${describe(f)}`), caption: describe(f) })),
   };
 }

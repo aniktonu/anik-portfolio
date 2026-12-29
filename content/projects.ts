@@ -163,19 +163,19 @@ export const projects: Project[] = [
   {
     slug: "team-security",
     name: "Team Security Services",
-    did: "Build",
-    summary: "A WordPress site built from Figma, with content the team can manage.",
+    did: "Design and build",
+    summary: "A security company’s website. I did half of the Figma design, then built it in WordPress.",
     tone: "blue",
     caseStudy: {
       intro: "A company website for a security services provider in Bangladesh.",
       facts: [
-        { label: "My role", value: "WordPress build" },
-        { label: "Tools", value: "WordPress, The7, Elementor" },
+        { label: "My role", value: "Half of the Figma design, WordPress build" },
+        { label: "Tools", value: "Figma, WordPress, The7, Elementor" },
         { label: "Live site", value: "teamsecurity.com.bd", href: "https://teamsecurity.com.bd/" },
       ],
       sections: [
         { title: "The problem", text: ["The company offers many services to different kinds of clients. Each service needed its own page, and the content had to be easy to add to later."] },
-        { title: "What I did", text: ["I built the site from a Figma design on The7 theme. Services are managed as custom post types, so a new one doesn’t need a new layout. Phones and computers each get images made for their screen size."] },
+        { title: "What I did", text: ["I did about half of the design in Figma, then built the site on The7 theme. Services are managed as custom post types, so a new one doesn’t need a new layout. Phones and computers each get images made for their screen size."] },
         { title: "Result", text: ["The site is live."] },
       ],
     },

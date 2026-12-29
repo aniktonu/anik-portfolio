@@ -18,11 +18,26 @@ export const cvs = [
   { label: "UI/UX Designer and Web Developer", file: "/cv/Anik-Hasan-Ahmed-Designer-and-Web-Developer-CV.pdf" },
 ];
 
-// One real project, step by step. The pictures are set in components/story.tsx.
-export const story = [
-  { title: "I design it in Figma", text: "The client had no old site and no documents. I researched the business, wrote the content, and designed the homepage and a 14-page website." },
-  { title: "I build it in WordPress", text: "I put each page together from containers and widgets, with custom post types that keep the content organized. The outlines show real blocks on the live page." },
-  { title: "It goes live", text: "The requirements changed many times, and the live homepage looks different from this Figma version. Near the end, the client asked for a dark mode, so I made a plugin for it with AI assistance." },
+// The "Figma to live" section. The pictures are page-*.webp in each project's image folder.
+export const journeys = [
+  {
+    slug: "team-pharmaceuticals",
+    name: "Team Pharmaceuticals",
+    url: "teampharmabd.com",
+    part: "All of the design and the WordPress build",
+    text: "The client had never had a website. I started with this first version in Figma. The requirements changed many times, and the design changed with them.",
+    designNote: "My first version in Figma",
+    liveNote: "The website today",
+  },
+  {
+    slug: "team-security",
+    name: "Team Security Services",
+    url: "teamsecurity.com.bd",
+    part: "Half of the Figma design and the WordPress build",
+    text: "I did about half of the design in Figma, then built the site in WordPress. Phones don’t get a shrunken computer screen. They get their own photos and their own layout.",
+    designNote: "The Figma design",
+    liveNote: "The website today",
+  },
 ];
 
 export const skills = [
