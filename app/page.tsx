@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Compare } from "@/components/compare";
 import { Cover } from "@/components/cover";
+import { Hero } from "@/components/hero";
 import { ScrollText } from "@/components/scroll-text";
-import { ViewSwitch } from "@/components/view-switch";
 import { featured, moreWork } from "@/content/projects";
 import { about, belief, capabilities, cvs, experience, site, steps } from "@/content/site";
-import { photo } from "@/lib/images";
+import { photo, projectImages } from "@/lib/images";
 
 const person = {
   "@context": "https://schema.org",
@@ -20,59 +21,41 @@ const person = {
 };
 
 export default function Home() {
-  const cutout = photo("portrait-cutout");
-  const heroPhoto = cutout ?? photo("portrait");
   const aboutPhoto = photo("portrait-about");
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
 
-      <div className="spec-grid" aria-hidden>
-        <div className="wrap">
-          <div className="grid-12">{Array.from({ length: 12 }, (_, i) => <i key={i} />)}</div>
-        </div>
-      </div>
+      <Hero />
 
-      <section className="wrap grid-12 items-center gap-y-12 pt-10 pb-24 sm:pt-14 sm:pb-36">
-        <div className={`col-span-12 ${heroPhoto ? "lg:col-span-7" : ""}`}>
-          <h1 data-part="Heading" className="display w-fit">
-            I design it,
-            <br />
-            then I build it.
-          </h1>
-          <p data-part="Intro" className="lead mt-9 max-w-[34em] text-soft sm:mt-11">
-            I’m a UI/UX designer and web developer. I turn rough briefs into clear interfaces in Figma, then build them
-            as working WordPress websites. I’ve done this at Intellier Limited in Bangladesh since 2022.
-          </p>
-          <div data-part="Buttons" className="mt-9 flex w-fit flex-wrap gap-3 sm:mt-11">
-            <a href="#work" className="btn btn-solid">See my work</a>
-            <a href="#contact" className="btn">Contact me</a>
-          </div>
-          <div className="mt-8"><ViewSwitch /></div>
-        </div>
-        {heroPhoto && (
-          <div data-part="Portrait" data-cursor="That’s me" className="col-span-12 sm:col-span-8 lg:col-span-5">
-            {cutout ? (
-              <div className="relative aspect-4/5 overflow-hidden">
-                <div className="portrait-panel absolute inset-x-0 top-[19%] bottom-0" />
-                <Image src={cutout.src} alt={cutout.alt} width={cutout.width} height={cutout.height} preload sizes="(min-width: 1024px) 40vw, (min-width: 640px) 66vw, 100vw" className="absolute inset-x-0 bottom-0 h-auto w-full" />
-              </div>
-            ) : (
-              <div className="relative aspect-4/5 overflow-hidden bg-panel">
-                <Image src={heroPhoto.src} alt={heroPhoto.alt} fill preload sizes="(min-width: 1024px) 40vw, (min-width: 640px) 66vw, 100vw" className="drift object-cover object-[56%_50%]" />
-              </div>
-            )}
-          </div>
-        )}
-      </section>
-
-      <section id="work" className="wrap">
+      <section id="work" className="wrap mt-24 sm:mt-36">
         <h2 className="title">Selected work</h2>
         <p className="lead mt-4 text-soft">Each project says what I did: design, build or both.</p>
         <div className="mt-12 space-y-20 sm:mt-16 sm:space-y-28">
-          {featured.map((p) => (
-            <article key={p.slug} data-part="Project" data-cursor="Open case study" className="group grid-12 relative items-end gap-y-6">
+          {featured.map((p) => {
+            const { design, cover } = projectImages(p.slug, p.name);
+            if (design && cover) {
+              return (
+                <article key={p.slug}>
+                  <Compare design={design} live={cover} />
+                  <div className="grid-12 mt-7 gap-y-3">
+                    <div className="col-span-12 lg:col-span-7">
+                      <p className="font-semibold text-accent">{p.did}</p>
+                      <h3 className="mt-1 font-display text-4xl leading-none font-medium tracking-tight sm:text-6xl">
+                        <Link href={`/work/${p.slug}`} className="decoration-2 underline-offset-8 hover:underline">{p.name}</Link>
+                      </h3>
+                    </div>
+                    <div className="col-span-12 lg:col-span-5 lg:pt-7">
+                      <p className="text-soft">{p.summary}</p>
+                      <p className="mt-3"><Link href={`/work/${p.slug}`} className="link">Read the case study</Link></p>
+                    </div>
+                  </div>
+                </article>
+              );
+            }
+            return (
+            <article key={p.slug} data-cursor="Open case study" className="group grid-12 relative items-end gap-y-6">
               <div className="col-span-12 lg:col-span-8">
                 <div className="handles">
                   <div className="wireframe"><Cover project={p} /></div>
@@ -80,7 +63,7 @@ export default function Home() {
               </div>
               <div className="col-span-12 lg:col-span-4">
                 <p className="font-semibold text-accent">{p.did}</p>
-                <h3 className="mt-1 text-3xl leading-tight font-bold tracking-tight">
+                <h3 className="mt-1 font-display text-4xl leading-none font-medium tracking-tight">
                   <Link href={`/work/${p.slug}`} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
                     {p.name}
                   </Link>
@@ -88,7 +71,8 @@ export default function Home() {
                 <p className="mt-3 text-soft">{p.summary}</p>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
 
         <h3 className="mt-24 text-2xl font-bold tracking-tight sm:mt-32">More work</h3>

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Compare } from "@/components/compare";
 import { Cover } from "@/components/cover";
 import { projects } from "@/content/projects";
 import { projectImages, type SiteImage } from "@/lib/images";
@@ -48,13 +49,13 @@ export default async function CaseStudyPage({ params }: Props) {
   if (!project) notFound();
 
   const { intro, facts, sections } = project.caseStudy;
-  const { cover, gallery } = projectImages(slug, project.name);
+  const { cover, design, gallery } = projectImages(slug, project.name);
   const next = projects[(index + 1) % projects.length];
 
   return (
     <article className="wrap pt-12 sm:pt-16">
       <p className="font-semibold text-accent">{project.did}</p>
-      <h1 className="mt-2 max-w-[12ch] text-[clamp(2rem,11vw,7.5rem)] leading-[0.94] font-extrabold tracking-[-0.045em]">
+      <h1 className="mt-2 max-w-[12ch] font-display text-[clamp(2.4rem,11vw,7.5rem)] leading-[0.94] font-medium tracking-[-0.035em]">
         {project.name}
       </h1>
       <p className="lead mt-8 max-w-[52ch] text-soft">{intro}</p>
@@ -70,7 +71,11 @@ export default async function CaseStudyPage({ params }: Props) {
         ))}
       </dl>
 
-      {cover && <div className="mt-12"><Cover project={project} preload /></div>}
+      {cover && (
+        <div className="mt-12">
+          {design ? <Compare design={design} live={cover} /> : <Cover project={project} preload />}
+        </div>
+      )}
 
       <div className="mt-16 space-y-14 sm:mt-24 sm:space-y-20">
         {sections.map((s, i) => (

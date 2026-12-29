@@ -12,7 +12,7 @@ const links = [
 export function Header() {
   return (
     <header className="no-print sticky top-0 z-30 border-b border-line bg-page">
-      <div className="wrap flex flex-wrap items-center justify-between gap-x-8 py-2.5">
+      <div className="flex px-[clamp(1.25rem,4vw,3.5rem)] flex-wrap items-center justify-between gap-x-8 py-2.5">
       <Link href="/" className="text-lg font-bold tracking-tight">
         Anik Hasan Ahmed
       </Link>

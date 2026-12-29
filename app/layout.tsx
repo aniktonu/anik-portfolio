@@ -12,6 +12,12 @@ const schibsted = localFont({
   variable: "--font-schibsted",
 });
 
+const newsreader = localFont({
+  src: "./fonts/newsreader-display.woff2",
+  weight: "400 600",
+  variable: "--font-newsreader",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.title, template: `%s | ${site.name}` },
@@ -34,7 +40,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:matchMedia("(pr
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={schibsted.variable} suppressHydrationWarning>
+    <html lang="en" className={`${schibsted.variable} ${newsreader.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: setTheme }} />
       </head>

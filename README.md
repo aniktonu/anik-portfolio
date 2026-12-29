@@ -47,3 +47,7 @@ To give any element a cursor label, add `data-cursor="Your text"` to it.
 ## Update a CV
 
 Replace the PDF in `public/cv/` and keep the same file name.
+
+## The drag line
+
+To add the line to a project, put `design.webp` (the Figma screen) next to `cover.webp` (the live site) in `public/projects/<slug>/`. Use the same size for both, 16:10. The hero uses `portrait-cutout.webp` and `portrait-drawing.webp`, which must also be the same size.

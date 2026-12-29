@@ -23,30 +23,6 @@ const figma = "https://www.figma.com/proto/";
 
 export const projects: Project[] = [
   {
-    slug: "nidle",
-    featured: true,
-    name: "Nidle Smart Factory",
-    did: "Design",
-    summary: "A web application for garment factories. It grew from 5 pages to more than 20, with one component library holding it together.",
-    tone: "blue",
-    caseStudy: {
-      intro: "A web application for the ready-made garment industry, covering production, quality, IoT devices and factory data.",
-      facts: [
-        { label: "My role", value: "The only UI/UX designer" },
-        { label: "Tools", value: "Figma" },
-        { label: "Status", value: "Ongoing" },
-        { label: "Prototype", value: "Open in Figma", href: figma + "P6UDy3moZZtoxYbD4eJCjQ/Nidle-Web-V2?node-id=1281-8541&t=vG4BJpl2X2U5jP00-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2309%3A15934" },
-      ],
-      sections: [
-        { title: "The problem", text: ["The product existed as written documents. Factory teams needed screens they could use, with large tables and live device data, and the product kept growing while I designed it."] },
-        { title: "What I did", text: ["I read the documentation for each module and turned it into pages and flows. Then I built a Figma component library with variables and styles, inspired by Microsoft Fluent UI, and designed each module with it.", "I prepared the finished screens for the developers, who build the system in Java."] },
-        { title: "What I designed", list: ["Tables for large production and quality data", "Master data and employee profiles", "Views for IoT device and production data", "A Kanban board for tracking work", "Quality checks and defect tracking", "Firmware management for devices"] },
-        { title: "Result", text: ["The design grew from 5 pages to more than 20 and stayed consistent."] },
-        { title: "What I learned", text: ["Good documents still need interpretation. Deciding what a written requirement means on screen is most of the design work."] },
-      ],
-    },
-  },
-  {
     slug: "team-pharmaceuticals",
     featured: true,
     name: "Team Pharmaceuticals",
@@ -67,6 +43,30 @@ export const projects: Project[] = [
         { title: "What was hard", text: ["The requirements changed many times. Near the end, the client also asked for a dark mode. I made a plugin for it with AI assistance, and I’ve since used it on another client site."] },
         { title: "What I added", list: ["AI-assisted search", "Day and dark mode, through a plugin I made with AI assistance", "Reliable email delivery for forms", "Newsletter sign-up"] },
         { title: "Result", text: ["The site is live."] },
+      ],
+    },
+  },
+  {
+    slug: "nidle",
+    featured: true,
+    name: "Nidle Smart Factory",
+    did: "Design",
+    summary: "A web application for garment factories. It grew from 5 pages to more than 20, with one component library holding it together.",
+    tone: "blue",
+    caseStudy: {
+      intro: "A web application for the ready-made garment industry, covering production, quality, IoT devices and factory data.",
+      facts: [
+        { label: "My role", value: "The only UI/UX designer" },
+        { label: "Tools", value: "Figma" },
+        { label: "Status", value: "Ongoing" },
+        { label: "Prototype", value: "Open in Figma", href: figma + "P6UDy3moZZtoxYbD4eJCjQ/Nidle-Web-V2?node-id=1281-8541&t=vG4BJpl2X2U5jP00-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2309%3A15934" },
+      ],
+      sections: [
+        { title: "The problem", text: ["The product existed as written documents. Factory teams needed screens they could use, with large tables and live device data, and the product kept growing while I designed it."] },
+        { title: "What I did", text: ["I read the documentation for each module and turned it into pages and flows. Then I built a Figma component library with variables and styles, inspired by Microsoft Fluent UI, and designed each module with it.", "I prepared the finished screens for the developers, who build the system in Java."] },
+        { title: "What I designed", list: ["Tables for large production and quality data", "Master data and employee profiles", "Views for IoT device and production data", "A Kanban board for tracking work", "Quality checks and defect tracking", "Firmware management for devices"] },
+        { title: "Result", text: ["The design grew from 5 pages to more than 20 and stayed consistent."] },
+        { title: "What I learned", text: ["Good documents still need interpretation. Deciding what a written requirement means on screen is most of the design work."] },
       ],
     },
   },
