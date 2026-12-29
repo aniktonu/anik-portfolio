@@ -100,21 +100,25 @@ export default function Home() {
         {journeys.map((j) => <Journey key={j.slug} {...j} pages={projectImages(j.slug, j.name).pages} />)}
       </section>
 
-      <section id="skills" className="wrap mt-28 sm:mt-44">
-        <h2 className="title max-w-[16ch]">Two skills, one person</h2>
-        <div className="mt-12 grid gap-x-16 gap-y-16 sm:mt-16 md:grid-cols-2">
-          {skills.map((s) => (
-            <div key={s.title}>
-              <h3 className="heading">{s.title}</h3>
-              <p className="mt-4 max-w-[44ch] text-soft">{s.text}</p>
-              <ul className="mt-8">
-                {s.list.map((item) => <li key={item} className="row">{item}</li>)}
-              </ul>
-              <p className="mt-5 text-soft">{s.tools}</p>
+      <section id="skills" className="mt-28 sm:mt-44">
+        <div className="skills">
+          <div className="skills-stage wrap">
+            <h2 className="title max-w-[16ch]">Two skills, one person</h2>
+            <div className="mt-12 grid gap-x-16 gap-y-16 lg:grid-cols-2">
+              {skills.map((s) => (
+                <div key={s.title} className="skill">
+                  <h3 className="title skill-name">{s.title}</h3>
+                  <p className="mt-4 max-w-[44ch] text-soft">{s.text}</p>
+                  <ul className="mt-7">
+                    {s.list.map((item, i) => <li key={item} className="row" style={{ "--at": i } as CSSProperties}>{item}</li>)}
+                  </ul>
+                  <p className="mt-4 text-soft">{s.tools}</p>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
-        <dl className="mt-20 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="wrap mt-16 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {extras.map((e) => (
             <div key={e.title}>
               <dt className="font-semibold">{e.title}</dt>

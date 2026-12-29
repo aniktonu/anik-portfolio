@@ -285,6 +285,9 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
   .journey-text > :last-child { grid-column: 7 / 12; }
 }
 
+/* Two skills: Design comes first, then Development joins it as you scroll */
+.skill-name { font-size: clamp(1.75rem, 2.8vw, 2.6rem); }
+
 /* Timeline */
 .timeline { position: relative; display: grid; gap: 2rem; padding-left: 2.25rem; }
 .timeline::before, .timeline::after { content: ""; position: absolute; left: 0.375rem; top: 0.6rem; bottom: 2.4rem; width: 2px; background: var(--line); }
@@ -344,6 +347,26 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
     .phone { animation: slide-up linear both; animation-timeline: --journey; animation-range: entry 40% cover 50%; }
     @keyframes slide-over { from { transform: translate(18%, 8%); } }
     @keyframes slide-up { from { transform: translateY(28%); } }
+
+    /* Two skills. On phones each one comes in as you reach it. */
+    .skill { view-timeline: --skill; }
+    .skill > * { animation: skill-in linear both; animation-timeline: --skill; animation-range: entry 0% entry 45%; }
+    .skill .row { animation: row-in linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+    @keyframes skill-in { from { opacity: 0; transform: translateY(2.5rem); } }
+    @keyframes skill-side { from { opacity: 0; transform: translateX(5rem); } }
+    @keyframes row-in { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0); } }
+
+    /* On computers the section stays in place while Development arrives beside Design. */
+    @media (min-width: 64rem) and (min-height: 43rem) {
+      .skills { height: 210svh; view-timeline: --skills; }
+      .skills-stage { position: sticky; top: 4.25rem; display: flex; flex-direction: column; justify-content: center; height: calc(100svh - 4.25rem); }
+      .skill, .skill .row { view-timeline: none; }
+      .skill > *, .skill .row { animation-timeline: --skills; }
+      .skill:first-child > * { animation-range: entry 45% entry 85%; }
+      .skill:first-child .row { animation-range: entry calc(65% + var(--at) * 8%) entry calc(80% + var(--at) * 8%); }
+      .skill:last-child > * { animation-name: skill-side; animation-range: contain 12% contain 38%; }
+      .skill:last-child .row { animation-range: contain calc(28% + var(--at) * 9%) contain calc(42% + var(--at) * 9%); }
+    }
 
     .scroll-text { view-timeline: --sentence; }
     .scroll-text span { animation: ink linear both; animation-timeline: --sentence; animation-range: cover calc(18% + var(--at) * 30%) cover calc(24% + var(--at) * 30%); }
