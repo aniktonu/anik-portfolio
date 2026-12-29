@@ -53,23 +53,35 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="work" aria-label="Selected work">
-        {featured.map((p) => (
-          <article key={p.slug} className="panel group" style={{ "--day": p.featured?.day, "--night": p.featured?.night } as CSSProperties}>
-            <div className="panel-text">
-              <p className="text-soft">{p.did}</p>
-              <h2 className="title mt-3">
-                <Link href={`/work/${p.slug}`} className="after:absolute after:inset-0">{p.name}</Link>
-              </h2>
-              <p className="mt-5 max-w-[36ch] text-soft">{p.summary}</p>
-              <p className="go mt-6 font-semibold">Read the case study</p>
-            </div>
-            <div className="panel-image"><Cover project={p} /></div>
-          </article>
-        ))}
+      <section id="work" className="wrap pt-24 sm:pt-36">
+        <h2 className="title">Selected work</h2>
+        {featured.map((p) => {
+          const { wide } = projectImages(p.slug, p.name);
+          return (
+            <article key={p.slug} className="work group">
+              <div className="work-screen">
+                {wide ? (
+                  <div className="cover"><Image src={wide.src} alt={wide.alt} width={wide.width} height={wide.height} sizes="92vw" className="h-auto w-full" /></div>
+                ) : (
+                  <Cover project={p} sizes="92vw" />
+                )}
+              </div>
+              <div className="work-text">
+                <h3 className="work-name wide">
+                  <Link href={`/work/${p.slug}`} className="after:absolute after:inset-0">{p.name}</Link>
+                </h3>
+                <div>
+                  <p className="font-semibold">{p.did}</p>
+                  <p className="mt-2 max-w-[44ch] text-soft">{p.summary}</p>
+                  <p className="go mt-5 font-semibold">Read the case study</p>
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </section>
 
-      <section className="wrap relative mt-24 sm:mt-36">
+      <section className="wrap mt-28 sm:mt-44">
         <h2 className="title">More work</h2>
         <div className="mt-10 grid gap-x-8 gap-y-14 sm:mt-14 md:grid-cols-2">
           {moreWork.map((p, i) => (

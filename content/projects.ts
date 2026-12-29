@@ -9,8 +9,8 @@ export type Project = {
   summary: string;
   /** Color of the cover shown until a cover image is added. */
   tone: "blue" | "navy" | "sky";
-  /** The large projects at the top of the home page, with their background in day and night mode. */
-  featured?: { day: string; night: string };
+  /** The large projects at the top of the home page, in this order. */
+  featured?: boolean;
   /** The project's own page. */
   caseStudy: {
     intro: string;
@@ -24,7 +24,7 @@ const figma = "https://www.figma.com/proto/";
 export const projects: Project[] = [
   {
     slug: "team-developers",
-    featured: { day: "#ece3d6", night: "#2c251a" },
+    featured: true,
     name: "Team Developers",
     did: "Design and build",
     summary: "A real estate website where buyers can compare projects and landowners can offer their land.",
@@ -47,7 +47,7 @@ export const projects: Project[] = [
   },
   {
     slug: "team-pharmaceuticals",
-    featured: { day: "#d3e6e5", night: "#0c3339" },
+    featured: true,
     name: "Team Pharmaceuticals",
     did: "Design and build",
     summary: "The company’s first website. I started with no old site and no documents, then researched, wrote, designed and built all 14 pages.",
@@ -71,7 +71,7 @@ export const projects: Project[] = [
   },
   {
     slug: "nidle",
-    featured: { day: "#d6e4f3", night: "#122c4a" },
+    featured: true,
     name: "Nidle Smart Factory",
     did: "Design",
     summary: "A web application for garment factories. It grew from 5 pages to more than 20, with one component library holding it together.",

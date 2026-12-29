@@ -181,26 +181,15 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
   .hero-right { right: clamp(1.25rem, 4vw, 4rem); }
 }
 
-/* Selected work: each project fills the screen and slides over the one before it */
-.panel {
-  position: relative;
-  display: grid;
-  align-content: center;
-  gap: 2rem;
-  padding: 4rem clamp(1.25rem, 4vw, 4rem);
-  background: var(--day);
-}
-[data-theme="dark"] .panel { background: var(--night); }
-.panel .text-soft { color: color-mix(in srgb, var(--ink) 78%, transparent); }
-@media (min-height: 36rem) {
-  .panel { position: sticky; top: 4.25rem; min-height: calc(100svh - 4.25rem); }
-}
-@media (max-width: 63.99rem) { .panel-image { order: -1; } }
-@media (min-width: 64rem) {
-  .panel { grid-template-columns: minmax(0, 1fr) minmax(0, 2.35fr); align-items: center; gap: 4vw; padding-right: 0; }
-  .panel .title { font-size: clamp(2.2rem, 3.5vw, 3.9rem); }
-  .panel-image .cover { aspect-ratio: auto; height: min(70svh, 41vw); }
-}
+.open { overflow: hidden; border-radius: 0.75rem; }
+
+/* Selected work: one quiet background, so the color comes from the screens */
+.work { position: relative; margin-top: clamp(3rem, 5vw, 4.5rem); }
+.work + .work { margin-top: clamp(5.5rem, 11vw, 11rem); }
+.work-screen { overflow: hidden; border-radius: 0.75rem; }
+.work-text { display: grid; gap: 1.25rem; margin-top: clamp(1.5rem, 2.6vw, 2.5rem); }
+.work-name { font-size: clamp(2.2rem, 6vw, 5.75rem); font-weight: 600; line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
+@media (min-width: 64rem) { .work-text { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 4rem; } }
 .more-first .cover { aspect-ratio: 16 / 10; }
 @media (min-width: 48rem) { .more-first .cover { aspect-ratio: 2 / 1; } }
 
@@ -326,10 +315,13 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
     @keyframes photo-near { to { transform: scale(1.09); } }
 
     .open { animation: open linear both; animation-timeline: view(); animation-range: entry 10% cover 38%; }
-    @keyframes open { from { clip-path: inset(14% 9%); } to { clip-path: inset(0); } }
+    @keyframes open { from { clip-path: inset(14% 9% round 1.5rem); } to { clip-path: inset(0 round 0.75rem); } }
 
-    .panel-image { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
-    @keyframes arrive { from { transform: translateY(16%) scale(0.92); } to { transform: none; } }
+    /* Each screen opens to full width, while the picture inside settles into place */
+    .work-screen { view-timeline: --screen; animation: widen linear both; animation-timeline: --screen; animation-range: entry 0% cover 42%; }
+    .work-screen .cover { animation: settle linear both; animation-timeline: --screen; animation-range: entry 0% cover 50%; }
+    @keyframes widen { from { clip-path: inset(6% 12% round 2rem); } to { clip-path: inset(0 round 0.75rem); } }
+    @keyframes settle { from { transform: scale(1.14); } to { transform: none; } }
 
     .process { view-timeline: --process; }
     .process li::after { animation: fill-down linear both; animation-timeline: --process; animation-range: cover calc(18% + var(--at) * 9%) cover calc(27% + var(--at) * 9%); }
