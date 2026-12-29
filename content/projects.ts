@@ -94,6 +94,28 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "government-website",
+    name: "Government Website and Admin System",
+    did: "Design",
+    summary: "A Bangla public website of more than 40 pages, and the admin system that runs it.",
+    tone: "navy",
+    caseStudy: {
+      intro: "A public website for a government agency in Bangladesh, designed together with the admin system its staff use to update it.",
+      facts: [
+        { label: "My role", value: "UI/UX design" },
+        { label: "Tools", value: "Figma" },
+        { label: "Public website", value: "More than 40 pages" },
+        { label: "Admin system", value: "More than 25 modules" },
+      ],
+      sections: [
+        { title: "The problem", text: ["The agency publishes many kinds of information: notices, tenders, news, events and recruitment. Visitors need to find it quickly in Bangla, and staff need to keep it up to date themselves."] },
+        { title: "What I did", text: ["I designed both the public website and the admin system. The main content types on the site, such as notices, tenders and events, each have their own section in the admin system."] },
+        { title: "The public website", list: ["A homepage that leads to services, news and contacts", "Pages for departments and regional offices", "Publications, notices of clearance, and current and archived tenders", "Photo and video galleries", "A form for reporting to the agency", "A phone directory and contact page"] },
+        { title: "The admin system", list: ["Lists and forms for each content type", "Menu, header and footer settings", "Users and roles", "Recruitment, events and publications", "Login and error pages"] },
+      ],
+    },
+  },
+  {
     slug: "medicine-reminder",
     name: "Medicine Reminder",
     did: "Design",
