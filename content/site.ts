@@ -5,7 +5,7 @@ export const site = {
   name: "Anik Hasan Ahmed",
   title: "Anik Hasan Ahmed | UI/UX Designer and Web Developer",
   description:
-    "Portfolio of Anik Hasan Ahmed, a UI/UX designer and WordPress developer in Bangladesh. Web apps, mobile apps and websites, designed in Figma and built in WordPress.",
+    "Portfolio of Anik Hasan Ahmed, a UI/UX designer and WordPress developer in Bangladesh. Interface design in Figma, WordPress development and project documentation.",
   email: "aniktonu@gmail.com",
   phone: "+880 1319 078897",
   linkedin: "https://www.linkedin.com/in/anik-ah/",
@@ -57,7 +57,7 @@ export const skills = [
   },
   {
     title: "Development",
-    text: "I build designs as fast, easy to edit WordPress websites that match the Figma file.",
+    text: "I develop WordPress websites that match the design and are fast and easy to edit.",
     list: ["Elementor Pro and dynamic content", "Custom post types with ACF and JetEngine", "On-page SEO and speed optimization", "A day and dark mode plugin, made with AI assistance"],
     tools: "WordPress, Elementor, HTML, CSS, basic JavaScript",
   },

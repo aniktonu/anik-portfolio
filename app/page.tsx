@@ -45,7 +45,7 @@ export default function Home() {
           <p className="heading">UI/UX Designer and Web Developer</p>
         </div>
         <div className="hero-right appear" style={delay(0.7)}>
-          <p>I design clear interfaces in Figma and build them as working websites. I’ve done both at Intellier Limited in Bangladesh since 2022.</p>
+          <p>I design interfaces, develop websites and write project documentation. Some projects need one of these, some need all three. I’ve worked at Intellier Limited in Bangladesh since 2022.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="#work" className="btn btn-solid">See my work</a>
             <a href="#cv" className="btn">Get my CV</a>
@@ -87,6 +87,7 @@ export default function Home() {
       <section id="how" className="mt-28 overflow-x-clip sm:mt-44">
         <div className="wrap">
           <h2 className="title max-w-[17ch]">From a Figma file to a live website</h2>
+          <p className="lead mt-5 max-w-[46ch] text-soft">When a project needs both design and development, this is how I take it from start to finish.</p>
           <ol className="process">
             {process.map((step, i) => (
               <li key={step.title} style={{ "--at": i } as CSSProperties}>
