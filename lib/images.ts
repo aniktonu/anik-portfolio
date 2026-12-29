@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { imageSize } from "image-size";
 
-export type SiteImage = { src: string; width: number; height: number; alt: string };
+export type SiteImage = { src: string; width: number; height: number; alt: string; caption?: string };
 
 const IMAGE = /\.(jpe?g|png|webp|avif)$/i;
 const publicDir = path.join(process.cwd(), "public");
@@ -17,9 +17,11 @@ function read(folder: string, file: string, alt: string): SiteImage {
   return { src, width, height, alt };
 }
 
-/** Turns "02-live-monitor.png" into "live monitor". */
-const describe = (file: string) =>
-  file.replace(IMAGE, "").replace(/^\d+[-_ ]*/, "").replace(/[-_]+/g, " ").trim();
+/** Turns "02-live-monitor.png" into "Live monitor". */
+function describe(file: string) {
+  const words = file.replace(IMAGE, "").replace(/^\d+[-_ ]*/, "").replace(/[-_]+/g, " ").trim();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
 
 /**
  * Finds a project's images when the site is built.
@@ -34,7 +36,7 @@ export function projectImages(slug: string, name: string) {
     cover: cover ? read(folder, cover, `${name} cover`) : null,
     gallery: files
       .filter((f) => f !== cover)
-      .map((f) => read(folder, f, [name, describe(f)].filter(Boolean).join(": "))),
+      .map((f) => ({ ...read(folder, f, `${name}: ${describe(f)}`), caption: describe(f) })),
   };
 }
 

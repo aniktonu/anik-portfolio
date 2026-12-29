@@ -16,10 +16,14 @@ Put images in the project's folder. No code changes needed.
     public/projects/nidle/
     public/projects/team-pharmaceuticals/
     public/projects/team-developers/
+    public/projects/medicine-reminder/
+    public/projects/east-west-university/
+    public/projects/team-security/
+    public/projects/campaign-management/
 
 - `cover.jpg` is the large picture on the home page and at the top of the case study. Use 1600 x 1000 or larger.
 - Any other image goes in the case study gallery, in name order: `01-live-monitor.png`, `02-kanban.png`.
-- The file name becomes the image description for screen readers, so name it after what it shows.
+- The file name becomes the caption, so name it after what it shows: `01-live-monitor.png` becomes "Live monitor".
 - `public/portrait-cutout.webp` is your photo at the top of the home page, with the background removed. To use a normal photo instead, delete it and add your photo as `public/portrait.jpg`.
 - `public/portrait-about.jpg` is the photo in About.
 
@@ -37,7 +41,7 @@ The day and dark colors are at the top of `app/globals.css`.
 
 ## Effects
 
-All in `app/globals.css`, with comments: button, project and row hovers, the cursor, and the scroll effects.
+All in `app/globals.css`, with comments: button and project hovers, the cursor, and the scroll effects.
 To give any element a cursor label, add `data-cursor="Your text"` to it.
 
 ## Update a CV

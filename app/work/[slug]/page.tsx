@@ -1,21 +1,38 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cover } from "@/components/cover";
-import { caseStudies } from "@/content/projects";
-import { projectImages } from "@/lib/images";
+import { projects } from "@/content/projects";
+import { projectImages, type SiteImage } from "@/lib/images";
+
+function Figure({ image }: { image: SiteImage }) {
+  return (
+    <figure>
+      <Image
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        sizes="(min-width: 1312px) 1200px, 92vw"
+        className="h-auto w-full border border-line"
+      />
+      <figcaption className="mt-3 text-base text-soft">{image.caption}</figcaption>
+    </figure>
+  );
+}
 
 type Props = { params: Promise<{ slug: string }> };
 
 // Only the projects listed in content/projects.ts exist. Anything else is a 404.
 export const dynamicParams = false;
-export const generateStaticParams = () => caseStudies.map(({ slug }) => ({ slug }));
+export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const project = caseStudies.find((p) => p.slug === slug);
-  if (!project?.caseStudy) return {};
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) return {};
   const description = project.caseStudy.intro;
   return {
     title: project.name,
@@ -26,13 +43,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CaseStudyPage({ params }: Props) {
   const { slug } = await params;
-  const index = caseStudies.findIndex((p) => p.slug === slug);
-  const project = caseStudies[index];
-  if (!project?.caseStudy) notFound();
+  const index = projects.findIndex((p) => p.slug === slug);
+  const project = projects[index];
+  if (!project) notFound();
 
   const { intro, facts, sections } = project.caseStudy;
   const { cover, gallery } = projectImages(slug, project.name);
-  const next = caseStudies[(index + 1) % caseStudies.length];
+  const next = projects[(index + 1) % projects.length];
 
   return (
     <article className="wrap pt-12 sm:pt-16">
@@ -56,33 +73,31 @@ export default async function CaseStudyPage({ params }: Props) {
       {cover && <div className="mt-12"><Cover project={project} preload /></div>}
 
       <div className="mt-16 space-y-14 sm:mt-24 sm:space-y-20">
-        {sections.map((s) => (
-          <section key={s.title} className="grid-12 gap-y-4">
-            <h2 className="col-span-12 text-2xl leading-tight font-bold tracking-tight lg:col-span-4">{s.title}</h2>
-            <div className="col-span-12 max-w-[62ch] space-y-5 lg:col-span-8">
-              {s.text?.map((t) => <p key={t}>{t}</p>)}
-              {s.list && (
-                <ul className="list-disc space-y-2 pl-5 marker:text-accent">
-                  {s.list.map((t) => <li key={t}>{t}</li>)}
-                </ul>
-              )}
-            </div>
-          </section>
+        {sections.map((s, i) => (
+          <Fragment key={s.title}>
+            <section className="grid-12 gap-y-4">
+              <h2 className="col-span-12 text-2xl leading-tight font-bold tracking-tight lg:col-span-4">{s.title}</h2>
+              <div className="col-span-12 max-w-[62ch] space-y-5 lg:col-span-8">
+                {s.text?.map((t) => <p key={t}>{t}</p>)}
+                {s.list && (
+                  <ul className="list-disc space-y-2 pl-5 marker:text-accent">
+                    {s.list.map((t) => <li key={t}>{t}</li>)}
+                  </ul>
+                )}
+              </div>
+            </section>
+            {/* The first image comes right after "What I did". */}
+            {i === 1 && gallery[0] && <Figure image={gallery[0]} />}
+          </Fragment>
         ))}
+        {gallery.slice(1).map((image) => <Figure key={image.src} image={image} />)}
       </div>
-
-      {gallery.length > 0 && (
-        <div className="mt-20 space-y-8 sm:mt-28">
-          {gallery.map((img) => (
-            <Image key={img.src} src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(min-width: 1312px) 1200px, 92vw" className="mx-auto h-auto max-w-full border border-line" />
-          ))}
-        </div>
-      )}
 
       <p className="mt-24 border-t border-line pt-8 sm:mt-32">
         <span className="block text-soft">Next project</span>
         <Link href={`/work/${next.slug}`} className="link text-3xl font-bold tracking-tight">{next.name}</Link>
       </p>
+      <p className="mt-6"><Link href="/#work" className="link">See all projects</Link></p>
     </article>
   );
 }

@@ -35,7 +35,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 2rem;
+  scroll-padding-top: 7rem;
 }
 body {
   background: var(--page);
@@ -187,13 +187,6 @@ body {
 }
 .group:hover .handles::after,
 .group:focus-within .handles::after { opacity: 1; }
-
-/* Rows in "More work" */
-.row { transition: background-color 0.2s, box-shadow 0.2s; }
-.row:hover {
-  background: var(--panel);
-  box-shadow: -1.25rem 0 0 var(--panel), 1.25rem 0 0 var(--panel);
-}
 
 /* Cursor: a design-tool pointer, with a small label over some parts */
 @media (hover: hover) and (pointer: fine) {

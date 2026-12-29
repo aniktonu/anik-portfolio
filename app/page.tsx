@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Cover } from "@/components/cover";
 import { ScrollText } from "@/components/scroll-text";
 import { ViewSwitch } from "@/components/view-switch";
-import { caseStudies, moreWork } from "@/content/projects";
+import { featured, moreWork } from "@/content/projects";
 import { about, belief, capabilities, cvs, experience, site, steps } from "@/content/site";
 import { photo } from "@/lib/images";
 
@@ -71,7 +71,7 @@ export default function Home() {
         <h2 className="title">Selected work</h2>
         <p className="lead mt-4 text-soft">Each project says what I did: design, build or both.</p>
         <div className="mt-12 space-y-20 sm:mt-16 sm:space-y-28">
-          {caseStudies.map((p) => (
+          {featured.map((p) => (
             <article key={p.slug} data-part="Project" data-cursor="Open case study" className="group grid-12 relative items-end gap-y-6">
               <div className="col-span-12 lg:col-span-8">
                 <div className="handles">
@@ -92,22 +92,22 @@ export default function Home() {
         </div>
 
         <h3 className="mt-24 text-2xl font-bold tracking-tight sm:mt-32">More work</h3>
-        <ul className="mt-6 border-t border-line">
+        <div className="mt-8 grid gap-x-8 gap-y-14 md:grid-cols-2">
           {moreWork.map((p) => (
-            <li key={p.slug} className="row grid-12 gap-y-1 border-b border-line py-6">
-              <h4 className="col-span-12 text-xl font-bold tracking-tight lg:col-span-4">{p.name}</h4>
-              <p className="col-span-12 text-soft lg:col-span-4">{p.summary}</p>
-              <p className="col-span-5 font-semibold text-accent lg:col-span-2">{p.did}</p>
-              <p className="col-span-7 text-right lg:col-span-2">
-                {p.link && (
-                  <a className="link" href={p.link.href} aria-label={`${p.name}: ${p.link.label}`}>
-                    {p.link.label}
-                  </a>
-                )}
-              </p>
-            </li>
+            <article key={p.slug} data-cursor="Open case study" className="group relative">
+              <div className="handles">
+                <div className="wireframe"><Cover project={p} sizes="(min-width: 768px) 45vw, 100vw" /></div>
+              </div>
+              <p className="mt-5 font-semibold text-accent">{p.did}</p>
+              <h4 className="text-2xl leading-tight font-bold tracking-tight">
+                <Link href={`/work/${p.slug}`} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
+                  {p.name}
+                </Link>
+              </h4>
+              <p className="mt-2 text-soft">{p.summary}</p>
+            </article>
           ))}
-        </ul>
+        </div>
       </section>
 
       <section id="how" className="wrap grid-12 mt-28 gap-y-12 sm:mt-40">
@@ -161,7 +161,7 @@ export default function Home() {
             {aboutPhoto && (
               <Image src={aboutPhoto.src} alt={aboutPhoto.alt} width={aboutPhoto.width} height={aboutPhoto.height} sizes="(min-width: 1024px) 30vw, 100vw" className="mb-10 h-auto w-full" />
             )}
-            <h3 className="text-xl font-bold tracking-tight">Download my CV</h3>
+            <h3 id="cv" className="text-xl font-bold tracking-tight">Download my CV</h3>
             <ul className="mt-3 space-y-2.5">
               {cvs.map((cv) => (
                 <li key={cv.file}>

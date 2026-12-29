@@ -9,9 +9,10 @@ export type Project = {
   summary: string;
   /** Color of the cover shown until a cover image is added. */
   tone: "blue" | "navy" | "sky";
-  link?: { label: string; href: string };
-  /** Projects with a case study get their own page. */
-  caseStudy?: {
+  /** The large projects at the top of the home page. */
+  featured?: boolean;
+  /** The project's own page. */
+  caseStudy: {
     intro: string;
     facts: { label: string; value: string; href?: string }[];
     sections: { title: string; text?: string[]; list?: string[] }[];
@@ -23,6 +24,7 @@ const figma = "https://www.figma.com/proto/";
 export const projects: Project[] = [
   {
     slug: "nidle",
+    featured: true,
     name: "Nidle Smart Factory",
     did: "Design",
     summary: "A web application for garment factories. It grew from 5 pages to more than 20, with one component library holding it together.",
@@ -46,6 +48,7 @@ export const projects: Project[] = [
   },
   {
     slug: "team-pharmaceuticals",
+    featured: true,
     name: "Team Pharmaceuticals",
     did: "Design and build",
     summary: "The company’s first website. I started with no old site and no documents, then researched, wrote, designed and built all 14 pages.",
@@ -69,6 +72,7 @@ export const projects: Project[] = [
   },
   {
     slug: "team-developers",
+    featured: true,
     name: "Team Developers",
     did: "Design and build",
     summary: "A real estate website where buyers can compare projects and landowners can offer their land.",
@@ -95,15 +99,21 @@ export const projects: Project[] = [
     did: "Design",
     summary: "A mobile app for doses, prescriptions and doctor appointments.",
     tone: "sky",
-    link: { label: "Figma prototype", href: figma + "ALvhOPexlWXodOHufHkd4r/Team-Pharma-App?node-id=2205-20640&t=sbaJgNnlk6fPYMqH-1&scaling=scale-down&content-scaling=fixed&page-id=1859%3A3165&starting-point-node-id=2205%3A20640&show-proto-sidebar=1" },
-  },
-  {
-    slug: "campaign-management",
-    name: "Campaign Management System",
-    did: "Design",
-    summary: "Eight connected modules for web, tablet and mobile.",
-    tone: "blue",
-    link: { label: "Figma prototype", href: figma + "a8qKomEq8kHVmyRClsabi6/JTI-Project?node-id=769-35210&t=f1rcfRu2Cu0ZqGGt-1&scaling=scale-down&content-scaling=fixed&page-id=606%3A37319&starting-point-node-id=769%3A35210&show-proto-sidebar=1" },
+    caseStudy: {
+      intro: "A mobile app for Team Pharmaceuticals that helps people take the right medicine at the right time.",
+      facts: [
+        { label: "My role", value: "UI/UX design" },
+        { label: "Tools", value: "Figma" },
+        { label: "Year", value: "2025" },
+        { label: "Prototype", value: "Open in Figma", href: figma + "ALvhOPexlWXodOHufHkd4r/Team-Pharma-App?node-id=2205-20640&t=sbaJgNnlk6fPYMqH-1&scaling=scale-down&content-scaling=fixed&page-id=1859%3A3165&starting-point-node-id=2205%3A20640&show-proto-sidebar=1" },
+      ],
+      sections: [
+        { title: "The problem", text: ["Medicine routines are personal and easy to get wrong. The app had to work for someone who only wants a quick look, and for someone who uses it every day."] },
+        { title: "What I did", text: ["I started from a spoken brief and mapped two flows: one for guests and one for registered users. Then I designed the screens and connected them into a clickable prototype."] },
+        { title: "What I designed", list: ["Scanning a code to add a medicine", "Medicine details with a clear next step", "A dose schedule set one simple question at a time", "Prescription upload", "Reminders for doctor appointments"] },
+        { title: "Result", text: ["A prototype that covers both flows from start to finish."] },
+      ],
+    },
   },
   {
     slug: "east-west-university",
@@ -111,7 +121,21 @@ export const projects: Project[] = [
     did: "Co-design",
     summary: "A university website of more than 20 pages.",
     tone: "navy",
-    link: { label: "Figma prototype", href: figma + "1Q1DafFS5NCUIEI9d2Zt5w/EWU?node-id=1104-3192&t=lfuYRefFcyiw2HAY-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1214%3A10138" },
+    caseStudy: {
+      intro: "A university website with a main landing page, and a separate landing page for each department.",
+      facts: [
+        { label: "My role", value: "Co-design, homepage with one other designer" },
+        { label: "Tools", value: "Figma" },
+        { label: "Year", value: "2025" },
+        { label: "Prototype", value: "Open in Figma", href: figma + "1Q1DafFS5NCUIEI9d2Zt5w/EWU?node-id=1104-3192&t=lfuYRefFcyiw2HAY-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1214%3A10138" },
+      ],
+      sections: [
+        { title: "The problem", text: ["A university website holds a lot of information. Students need a clear path through courses, admission and campus life without feeling lost."] },
+        { title: "What I did", text: ["I organized the content into page patterns that could be reused, so a department page and a club page feel like the same website. More than 20 screens are connected into a clickable prototype."] },
+        { title: "What the design covers", list: ["Homepage and main landing page", "Faculty and department pages", "Student club pages", "A career section", "Contact pages"] },
+        { title: "Result", text: ["A design of more than 20 pages, ready to review as a prototype."] },
+      ],
+    },
   },
   {
     slug: "team-security",
@@ -119,9 +143,42 @@ export const projects: Project[] = [
     did: "Build",
     summary: "A WordPress site built from Figma, with content the team can manage.",
     tone: "blue",
-    link: { label: "teamsecurity.com.bd", href: "https://teamsecurity.com.bd/" },
+    caseStudy: {
+      intro: "A company website for a security services provider in Bangladesh.",
+      facts: [
+        { label: "My role", value: "WordPress build" },
+        { label: "Tools", value: "WordPress, The7, Elementor" },
+        { label: "Live site", value: "teamsecurity.com.bd", href: "https://teamsecurity.com.bd/" },
+      ],
+      sections: [
+        { title: "The problem", text: ["The company offers many services to different kinds of clients. Each service needed its own page, and the content had to be easy to add to later."] },
+        { title: "What I did", text: ["I built the site from a Figma design on The7 theme. Services are managed as custom post types, so a new one doesn’t need a new layout. Phones and computers each get images made for their screen size."] },
+        { title: "Result", text: ["The site is live."] },
+      ],
+    },
+  },
+  {
+    slug: "campaign-management",
+    name: "Campaign Management System",
+    did: "Design",
+    summary: "Eight connected modules for web, tablet and mobile.",
+    tone: "blue",
+    caseStudy: {
+      intro: "A system for running marketing campaigns, designed for web, tablet and mobile.",
+      facts: [
+        { label: "My role", value: "UI/UX design" },
+        { label: "Tools", value: "Figma" },
+        { label: "Year", value: "2025" },
+        { label: "Size", value: "Eight modules" },
+      ],
+      sections: [
+        { title: "The problem", text: ["Eight connected modules had to feel like one product, and stay usable on a desktop, a tablet and a phone."] },
+        { title: "What I did", text: ["I defined the structure first, then designed the data-heavy screens. The same layout patterns are used in every module, so people only learn them once."] },
+        { title: "What I designed", list: ["Login with a second check, by code or face recognition", "Campaign and training management", "Employee profiles and history", "Layouts for web, tablet and mobile"] },
+      ],
+    },
   },
 ];
 
-export const caseStudies = projects.filter((p) => p.caseStudy);
-export const moreWork = projects.filter((p) => !p.caseStudy);
+export const featured = projects.filter((p) => p.featured);
+export const moreWork = projects.filter((p) => !p.featured);
