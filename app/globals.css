@@ -180,7 +180,7 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
 
 .open { overflow: hidden; border-radius: 0.75rem; }
 
-/* Selected work: drawn covers on a softer background (components/art.tsx) */
+/* Selected work: real screens in one shared frame (components/thumb.tsx) */
 .soft { background: var(--soft-bg); }
 .works { display: grid; gap: 3.5rem 2rem; margin-top: clamp(2.5rem, 4vw, 4rem); }
 .work { position: relative; }
@@ -196,11 +196,29 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
   background: radial-gradient(120% 110% at 18% 8%, var(--wash-1), var(--wash-2));
 }
 [data-theme="dark"] .art {
-  --wash-1: oklch(33% 0.03 var(--hue));
-  --wash-2: oklch(26% 0.035 calc(var(--hue) + 24));
+  --wash-1: oklch(47% 0.05 var(--hue));
+  --wash-2: oklch(35% 0.05 calc(var(--hue) + 24));
   --thin: oklch(83% 0.055 var(--hue));
   --mark: oklch(76% 0.12 var(--hue));
 }
+/* The same frame, angle and size for every real screen. It turns to face you on hover. */
+.art { position: relative; overflow: hidden; container-type: size; perspective: 260cqh; }
+.screen {
+  position: absolute;
+  top: 13cqh;
+  left: 9cqw;
+  height: 100cqh;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 2.2cqh;
+  transform-origin: 0 40%;
+  transform: rotateX(7deg) rotateY(-13deg) rotateZ(1.5deg);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 3cqh 9cqh -2cqh oklch(30% 0.07 var(--hue) / 0.45);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.screen-phones { height: 118cqh; border-radius: 0; overflow: visible; box-shadow: none; filter: drop-shadow(0 3cqh 4cqh oklch(30% 0.07 var(--hue) / 0.4)); }
+[data-theme="dark"] .screen:not(.screen-phones) { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 3cqh 9cqh -2cqh rgb(0 0 0 / 0.65); }
+.group:hover .screen { transform: none; }
 .art svg { display: block; width: 100%; height: 100%; fill: none; stroke: var(--thin); stroke-width: var(--pen, 1.15); stroke-linecap: round; stroke-linejoin: round; transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .group:hover .art svg { transform: scale(1.045); }
 .art .faint { opacity: 0.4; }

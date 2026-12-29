@@ -21,7 +21,7 @@ Put images in the project's folder. No code changes needed.
     public/projects/team-security/
     public/projects/campaign-management/
 
-- `cover.jpg` is the large picture on the home page and at the top of the case study. Use 1600 x 1000 or larger.
+- `cover.jpg` is the large picture at the top of the case study. Use 1600 x 1000 or larger.
 - Any other image goes in the case study gallery, in name order: `01-live-monitor.png`, `02-kanban.png`.
 - The file name becomes the caption, so name it after what it shows: `01-live-monitor.png` becomes "Live monitor".
 - `public/portrait-cutout.webp` is your photo at the top of the home page, with the background removed. To use a normal photo instead, delete it and add your photo as `public/portrait.jpg`.
@@ -52,6 +52,8 @@ Replace the PDF in `public/cv/` and keep the same file name.
 
 If a project's website has a dark mode, add `cover-night.webp` next to `cover.webp` in `public/projects/<slug>/`, at the same size. The screen then changes with the site's mode. `design.webp` is the same page in Figma. The home page uses the one from Team Pharmaceuticals.
 
-## Drawn covers
+## Home page pictures
 
-The home page uses a drawing for each project, from `components/art.tsx`. To add one, write a light line drawing on an 800 x 500 board, keep the subject in the middle, and add it to the list at the bottom of that file with the project slug and one hue. Real screens stay in each case study.
+Each project on the home page shows a real screen in the same tilted frame (`components/thumb.tsx`). Add `thumb.webp` to `public/projects/<slug>/`, at 16:10 and 1400 px wide or larger, with the important part on the left because the right side is cut. `thumb-night.webp` is an optional night version. For an app, use `thumb-phones.webp`: two phones side by side on a transparent background.
+
+A project with no thumb file shows a line drawing from `components/art.tsx`. The background color of each project is its hue in the list at the bottom of that file.

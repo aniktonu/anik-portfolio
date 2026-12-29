@@ -173,13 +173,17 @@ const drawings: Record<string, { hue: number; Drawing: () => ReactNode }> = {
   "campaign-management": { hue: 305, Drawing: Network },
 };
 
+/** The soft colored board that every project cover sits on. */
+export function Stage({ slug, children }: { slug: string; children: ReactNode }) {
+  return <div className="art" style={{ "--hue": drawings[slug]?.hue ?? 250 } as CSSProperties}>{children}</div>;
+}
+
 export function Art({ slug }: { slug: string }) {
   const found = drawings[slug];
   if (!found) return null;
-  const { hue, Drawing } = found;
   return (
-    <div className="art" style={{ "--hue": hue } as CSSProperties}>
-      <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden><Drawing /></svg>
-    </div>
+    <Stage slug={slug}>
+      <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden><found.Drawing /></svg>
+    </Stage>
   );
 }

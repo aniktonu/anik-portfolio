@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Art } from "@/components/art";
 import { Journey } from "@/components/journey";
+import { Thumb } from "@/components/thumb";
 import { ScrollText } from "@/components/scroll-text";
 import { projects } from "@/content/projects";
 import { about, belief, cvs, experience, extras, journeys, process, site, skills } from "@/content/site";
@@ -59,7 +59,7 @@ export default function Home() {
           <div className="works">
             {projects.map((p) => (
               <article key={p.slug} className="work group">
-                <div className="work-art"><Art slug={p.slug} /></div>
+                <div className="work-art"><Thumb project={p} sizes="(min-width: 1024px) 56vw, (min-width: 640px) 60vw, 110vw" /></div>
                 <h3 className="heading mt-5">
                   <Link href={`/work/${p.slug}`} className="after:absolute after:inset-0"><span className="under">{p.name}</span></Link>
                 </h3>
