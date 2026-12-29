@@ -54,4 +54,4 @@ If a project's website has a dark mode, add `cover-night.webp` next to `cover.we
 
 ## Drawn covers
 
-The home page uses a drawing for each project, from `components/art.tsx`. To add one, write a drawing on an 800 x 500 board, keep the subject in the middle, and add it to the list at the bottom of that file with the project slug. Real screens stay in each case study.
+The home page uses a drawing for each project, from `components/art.tsx`. To add one, write a light line drawing on an 800 x 500 board, keep the subject in the middle, and add it to the list at the bottom of that file with the project slug and one hue. Real screens stay in each case study.

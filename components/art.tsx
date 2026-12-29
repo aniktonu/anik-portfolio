@@ -1,228 +1,185 @@
 import type { CSSProperties, ReactNode } from "react";
 
 /**
- * A drawn cover for each project. Every drawing shows one idea from the project, with flat shapes on a soft color.
+ * A light line drawing for each project: thin lines and small dots on a soft tint.
  * All of them use an 800 x 500 board and keep the subject in the middle, so they can be cropped to any shape.
+ * The tint comes from one hue per project. globals.css turns it into day and night colors.
  */
 
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
-const step = (i: number) => ({ "--i": i }) as CSSProperties;
+const r1 = (n: number) => Math.round(n * 10) / 10;
+const line = (points: [number, number][]) => "M" + points.map(([x, y]) => `${r1(x)} ${r1(y)}`).join("L");
 
-/** Team Developers: a building, floor by floor. By night its windows light up. */
-function Building() {
-  const floors = 8;
-  return (
-    <g className="art-home">
-      <rect width="800" height="500" className="sky" />
-      <circle cx="585" cy="118" r="46" className="sun" />
-      <g className="far">
-        <rect x="60" y="300" width="90" height="150" />
-        <rect x="158" y="340" width="70" height="110" />
-        <rect x="600" y="320" width="80" height="130" />
-        <rect x="688" y="280" width="70" height="170" />
-      </g>
-      <rect x="286" y="96" width="228" height="354" className="wall" />
-      {range(floors).map((f) => {
-        const y = 104 + f * 43;
-        const wide = f % 2 ? 0 : 26;
-        return (
-          <g key={f} className="floor" style={step(floors - f)}>
-            {[300, 340, 446, 486].map((x, i) => (
-              <rect key={x} x={x - 4} y={y + 6} width="30" height="25" rx="2" className={(f * 3 + i * 5) % 4 === 1 ? "window off" : "window"} style={step(f + i)} />
-            ))}
-            <rect x={276 - (f % 2 ? 26 : 0)} y={y + 34} width={248 + 26} height="9" rx="4.5" className="slab" />
-            {f % 2 === 0 ? <circle cx={532 - wide / 4} cy={y + 28} r="9" className="plant" /> : <circle cx="266" cy={y + 28} r="9" className="plant" />}
-          </g>
-        );
-      })}
-      <rect x="380" y="62" width="50" height="388" rx="6" className="core" />
-      <rect y="448" width="800" height="52" className="ground" />
-      <circle cx="224" cy="424" r="34" className="plant" />
-      <circle cx="584" cy="418" r="40" className="plant" />
-    </g>
-  );
-}
-
-/** Team Pharmaceuticals: a capsule in the middle of a molecule. */
-function Capsule() {
-  const nodes: [number, number, number, string][] = [
-    [230, 130, 26, "#f0957c"], [330, 70, 16, "#0f6b66"], [590, 120, 20, "#0f6b66"], [640, 260, 30, "#f7faf6"],
-    [560, 410, 24, "#f0957c"], [400, 446, 16, "#0f6b66"], [220, 380, 30, "#f7faf6"], [150, 250, 18, "#0f6b66"],
-    [70, 120, 20, "#f7faf6"], [735, 110, 16, "#f0957c"], [740, 400, 22, "#0f6b66"], [60, 420, 16, "#f0957c"],
-  ];
-  const links = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0], [7, 8], [2, 9], [4, 10], [6, 11]];
+/** Team Developers: a tower seen from its corner, drawn floor by floor. */
+function Tower() {
+  // Two-point perspective: heights shrink as the wall moves away from the corner at x = 400.
+  const eye = 392;
+  const y = (top: number, x: number) => eye + (top - eye) * (1 - Math.abs(x - 400) / 900);
+  const floors = range(12).map((i) => 52 + i * 31);
+  const left = 262, right = 566;
+  const lit: [number, number, number][] = [[1, 0, 1], [3, 1, 2], [4, 0, 3], [6, 1, 0], [7, 0, 2], [9, 1, 3], [10, 0, 0]];
+  const cell = (side: number, c: number) => (side ? 412 + c * 38 : 384 - c * 32);
   return (
     <>
-      <rect width="800" height="500" fill="#c5dfd8" />
-      <g stroke="#0f6b66" strokeWidth="4">{links.map(([a, b]) => <path key={`${a}-${b}`} d={`M${nodes[a][0]} ${nodes[a][1]}L${nodes[b][0]} ${nodes[b][1]}`} />)}</g>
-      {nodes.map(([x, y, r, c], i) => <circle key={i} cx={x} cy={y} r={r} fill={c} />)}
-      <g transform="rotate(-36 400 256)">
-        <g className="part-left">
-          <path d="M400 186H290a70 70 0 0 0 0 140h110z" fill="#0f6b66" />
-          <path d="M290 208h78" stroke="#c5dfd8" strokeWidth="9" strokeLinecap="round" opacity="0.65" />
-        </g>
-        <g className="part-right"><path d="M400 186h110a70 70 0 0 1 0 140H400z" fill="#f7faf6" /></g>
-      </g>
+      {lit.map(([f, side, c]) => {
+        const a = cell(side, c), b = side ? a + 26 : a - 21, t = floors[f] + 8, d = floors[f] + 25;
+        return <path key={`${f}${side}${c}`} className="mark" d={`${line([[a, y(t, a)], [b, y(t, b)], [b, y(d, b)], [a, y(d, a)]])}Z`} />;
+      })}
+      {floors.map((t) => <path key={t} d={line([[left - 14, y(t, left - 14)], [400, t], [right + 14, y(t, right + 14)]])} />)}
+      {floors.map((t) => <path key={`s${t}`} d={line([[left - 14, y(t + 5, left - 14)], [400, t + 5], [right + 14, y(t + 5, right + 14)]])} />)}
+      {[left, 294, 326, 358, 400, 448, 486, 526, right].map((x) => <path key={x} d={line([[x, y(52, x)], [x, y(424, x)]])} />)}
+      <path d="M0 424H800M0 438H800M0 458H800" className="faint" />
+      {range(9).map((i) => <path key={i} className="faint" d={`M${100 + i * 12} 424V${340 + ((i * 37) % 50)}M${640 + i * 12} 424V${330 + ((i * 53) % 60)}`} />)}
     </>
   );
 }
 
-/** Nidle: cloth and a data table are the same thing here, rows and columns, with a needle still at work. */
-function Cloth() {
-  const colors = ["#3f62c9", "#e58b6b", "#3f62c9", "#efbf57", "#3f62c9", "#e58b6b"];
+/** Team Pharmaceuticals: a capsule that appears out of a field of dots. */
+function DotCapsule() {
+  const angle = (-36 * Math.PI) / 180;
+  const dots: ReactNode[] = [];
+  for (let gy = 0; gy < 32; gy++)
+    for (let gx = 0; gx < 51; gx++) {
+      const x = gx * 16, y = gy * 16;
+      const dx = x - 400, dy = y - 250;
+      const u = dx * Math.cos(-angle) - dy * Math.sin(-angle);
+      const v = dx * Math.sin(-angle) + dy * Math.cos(-angle);
+      const far = Math.hypot(Math.max(Math.abs(u) - 106, 0), v);
+      const inside = far < 82;
+      const size = inside ? (u < 0 ? 4.9 : 1.6 + 2.6 * (1 - far / 82)) : 0.9;
+      dots.push(<circle key={`${gx}-${gy}`} cx={x} cy={y} r={r1(size)} className={inside && u < 0 ? "dot strong" : "dot"} />);
+    }
+  return <>{dots}</>;
+}
+
+/** Nidle: loose threads pass through the eye of a needle and come out as clean rows of data. */
+function Threads() {
+  const n = 25;
   return (
     <>
-      <rect width="800" height="500" fill="#d5dbee" />
-      <g fill="#f8f8fc">{range(17).map((i) => <rect key={i} x={i * 48 + 4} width="30" height="500" />)}</g>
-      {colors.map((c, r) => {
-        const last = r === colors.length - 1;
-        return (
-          <g key={r} fill={c}>
-            {range(last ? 4 : 9).map((i) => (
-              <rect key={i} x={i * 96 - 14 + (r % 2 ? 48 : 0)} y={44 + r * 70} width="66" height="30" rx="4" />
-            ))}
-          </g>
-        );
+      {range(n).map((i) => {
+        const k = i - (n - 1) / 2;
+        const start = 250 + k * 24 + Math.sin(i * 2.1) * 34;
+        const wave = Math.sin(i * 1.3) * 90;
+        const end = 250 + k * 19;
+        return <path key={i} className={i % 6 === 3 ? "accent" : undefined} d={`M-10 ${r1(start)}C90 ${r1(start + wave)} 170 ${r1(start - wave)} 250 ${r1(250 + k * 7)}S372 ${r1(250 + k * 1.1)} 400 ${r1(250 + k * 1.1)}S500 ${r1(end)} 560 ${r1(end)}H810`} />;
       })}
-      <g transform="translate(-96 0)"><g className="needle">
-        <path d="M430 409H482C520 409 522 372 556 366" fill="none" stroke="#e58b6b" strokeWidth="7" strokeLinecap="round" />
-        <g transform="rotate(-24 560 364)">
-          <path d="M548 352h28c70 2 130 8 176 12-46 4-106 10-176 12h-28a12 12 0 0 1 0-24z" fill="#1f2a48" />
-          <rect x="552" y="359" width="30" height="10" rx="5" fill="#d5dbee" />
-        </g>
-      </g></g>
+      {[600, 660, 720, 780].map((x) => <path key={x} className="faint" d="M0 12V488" transform={`translate(${x} 0)`} />)}
+      <path d="M400 92c17 0 23 72 23 158s-6 158-23 158-23-72-23-158 6-158 23-158z" className="heavy" />
+      <path d="M400 196c9 0 12 24 12 54s-3 54-12 54-12-24-12-54 3-54 12-54z" className="heavy" />
     </>
   );
 }
 
-/** Government website: a public building whose columns are lines of text. */
-function Columns() {
-  const lines = [54, 44, 54, 36, 54, 48, 30];
+/** Government website: a public building made only of fine rules, like lines on a form. */
+function Rules() {
   return (
     <>
-      <rect width="800" height="500" fill="#e2d8c5" />
-      <circle cx="400" cy="250" r="236" fill="#ebe3d3" />
-      <path d="M400 62 610 158H190z" fill="#3e5c4b" />
-      <circle cx="400" cy="124" r="15" fill="#e2d8c5" />
-      <rect x="196" y="166" width="408" height="22" fill="#f8f5ee" />
-      {range(5).map((c) => (
-        <g key={c} transform={`translate(${212 + c * 80} 198)`}>
-          <rect width="56" height="194" fill="#f8f5ee" />
-          {lines.map((w, i) => (
-            <rect key={i} x="8" y={16 + i * 25} width={Math.max(18, ((w + c * 13) % 40) + 4)} height="9" rx="4.5" fill={i === (c * 2) % 7 ? "#c9793f" : "#3e5c4b"} className="line" style={step(c + i)} />
-          ))}
+      {range(11).map((i) => <path key={i} d={`M${400 - 14 - i * 19} ${84 + i * 8.6}H${400 + 14 + i * 19}`} />)}
+      <path d="M176 186H624M176 194H624M176 206H624" />
+      {range(6).map((c) => (
+        <g key={c} transform={`translate(${196 + c * 72.8} 216)`}>
+          {range(7).map((i) => <path key={i} d={`M${i * 7.4} 0V178`} className={c === 4 && i > 0 && i < 6 ? "accent" : undefined} />)}
         </g>
       ))}
-      <rect x="182" y="402" width="436" height="20" fill="#f8f5ee" />
-      <rect x="158" y="422" width="484" height="22" fill="#3e5c4b" />
-      <rect x="0" y="444" width="800" height="56" fill="#c9b999" />
+      {range(6).map((i) => <path key={i} d={`M${176 - i * 13} ${404 + i * 9}H${624 + i * 13}`} />)}
+      <path d="M0 449H800" className="faint" />
+      {range(7).map((i) => <path key={`s${i}`} className="faint" d={`M0 ${60 + i * 52}H${120 - i * 9}M${680 + i * 9} ${60 + i * 52}H800`} />)}
     </>
   );
 }
 
-/** Medicine Reminder: a clock whose hours are capsules. */
-function PillClock() {
+/** Medicine Reminder: a day as a dial, with a mark at each time for a dose. */
+function Dial() {
+  const at = (deg: number, r: number): [number, number] => [400 + r * Math.sin((deg * Math.PI) / 180), 250 - r * Math.cos((deg * Math.PI) / 180)];
+  const doses = [60, 180, 300];
   return (
     <>
-      <rect width="800" height="500" fill="#ecd3ca" />
-      <circle cx="400" cy="250" r="204" fill="#fbf3ee" />
-      {range(12).map((h) => (
-        <g key={h} transform={`rotate(${h * 30} 400 250)`}>
-          <g>
-            <path d="M388 100v-20a12 12 0 0 1 24 0v20z" fill={h % 3 ? "#e2a493" : "#d8624a"} />
-            <path d="M388 100v20a12 12 0 0 0 24 0v-20z" fill={h % 3 ? "#f3d9cf" : "#40598a"} />
-          </g>
+      {[204, 150, 96, 42].map((r) => <circle key={r} cx="400" cy="250" r={r} className={r === 204 ? undefined : "faint"} />)}
+      {range(120).map((i) => <path key={i} d={line([at(i * 3, i % 10 ? 186 : 166), at(i * 3, 204)])} />)}
+      {doses.map((d) => (
+        <g key={d} transform={`rotate(${d} 400 250)`}>
+          <rect x="386" y="72" width="28" height="64" rx="14" className="mark" />
+          <rect x="386" y="72" width="28" height="64" rx="14" />
+          <path d="M386 104H414" />
         </g>
       ))}
-      <g className="hand-hour"><path d="M400 250 330 208" stroke="#2c3a5c" strokeWidth="14" strokeLinecap="round" /></g>
-      <g className="hand-minute"><path d="M400 250 474 160" stroke="#d8624a" strokeWidth="9" strokeLinecap="round" /></g>
-      <circle cx="400" cy="250" r="14" fill="#2c3a5c" />
+      <path d={line([[400, 250], at(60, 104)])} className="heavy" />
+      <path d={line([[400, 250], at(318, 72)])} className="heavy" />
+      <circle cx="400" cy="250" r="6" className="dot strong" />
     </>
   );
 }
 
-/** East West University: the sun crosses from east to west above an open book. */
-function Book() {
+/** East West University: the sun's path from east to west, over the pages of an open book. */
+function Pages() {
   return (
     <>
-      <rect width="800" height="500" fill="#d3dcc2" />
-      <g className="rise-sun">
-        <circle cx="400" cy="300" r="190" fill="#e7dfb4" />
-        <circle cx="400" cy="300" r="140" fill="#eebd6a" />
-        <circle cx="400" cy="300" r="90" fill="#d9693f" />
-      </g>
-      <rect y="352" width="800" height="148" fill="#4e6b4a" />
-      <path d="M400 300C340 262 250 262 176 286v130c74-24 164-24 224 14z" fill="#fbf8ee" />
-      <path d="M400 300c60-38 150-38 224-14v130c-74-24-164-24-224 14z" fill="#efe9d6" />
-      <g stroke="#4e6b4a" strokeWidth="7" strokeLinecap="round" fill="none">
-        {range(4).map((i) => <path key={i} d={`M208 ${308 + i * 24}c54-12 108-10 158 ${i === 3 ? 4 : 12}`} className="line" style={step(i)} />)}
-        {range(4).map((i) => <path key={i} d={`M592 ${308 + i * 24}c-54-12-108-10-158 ${i === 3 ? 4 : 12}`} className="line" style={step(i + 2)} />)}
-      </g>
+      {range(13).map((i) => <path key={i} d={`M${400 - 66 - i * 13} 262a${66 + i * 13} ${66 + i * 13} 0 0 1 ${2 * (66 + i * 13)} 0`} className={i % 4 ? "faint" : undefined} />)}
+      <circle cx="400" cy="238" r="34" className="mark" />
+      <circle cx="400" cy="238" r="34" />
+      {range(12).map((i) => (
+        <g key={i}>
+          <path d={`M400 ${298 + i * 4.6}C${352 - i * 3} ${262 + i * 7} ${262 - i * 5} ${262 + i * 9} ${168 - i * 4} ${286 + i * 10}`} />
+          <path d={`M400 ${298 + i * 4.6}C${448 + i * 3} ${262 + i * 7} ${538 + i * 5} ${262 + i * 9} ${632 + i * 4} ${286 + i * 10}`} />
+        </g>
+      ))}
+      <path d="M400 298V349" className="heavy" />
     </>
   );
 }
 
-/** Team Security: one shield, layer inside layer, around a keyhole. */
-function Shield() {
-  const layers = ["#aab0bd", "#7d8596", "#4a5164", "#262b39"];
+/** Team Security: one shield inside another, like a signal spreading out. */
+function Layers() {
   return (
     <>
-      <rect width="800" height="500" fill="#d3d6dd" />
-      {layers.map((c, i) => {
-        const k = 1.28 - i * 0.25;
-        return (
-          <g key={c} transform={`translate(400 ${246 + i * 2}) scale(${k})`}>
-            <path className="layer" style={step(i)} d="M0-178C54-142 104-130 158-128v104c0 98-68 160-158 204C-90 140-158 78-158-24v-104c54-2 104-14 158-50z" fill={c} />
-          </g>
-        );
+      {range(15).map((i) => (
+        <g key={i} transform={`translate(400 ${246 - i * 0.6})`}>
+          {(() => {
+            const k = 0.22 + i * 0.092;
+            const p = (n: number) => r1(n * k);
+            return <path className={i === 0 ? "mark" : i > 9 ? "faint" : undefined} d={`M0 ${p(-172)}C${p(52)} ${p(-138)} ${p(102)} ${p(-126)} ${p(152)} ${p(-124)}V${p(-22)}C${p(152)} ${p(74)} ${p(88)} ${p(134)} 0 ${p(176)}C${p(-88)} ${p(134)} ${p(-152)} ${p(74)} ${p(-152)} ${p(-22)}V${p(-124)}C${p(-102)} ${p(-126)} ${p(-52)} ${p(-138)} 0 ${p(-172)}Z`} />;
+          })()}
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** Campaign Management: eight modules, each one connected to all the others. */
+function Network() {
+  const at = (i: number): [number, number] => [400 + 186 * Math.sin((i * Math.PI) / 4), 250 - 186 * Math.cos((i * Math.PI) / 4)];
+  return (
+    <>
+      <circle cx="400" cy="250" r="186" className="faint" />
+      <circle cx="400" cy="250" r="222" className="faint" />
+      {range(8).flatMap((a) => range(8).filter((b) => b > a).map((b) => <path key={`${a}${b}`} d={line([at(a), at(b)])} />))}
+      {range(8).map((i) => {
+        const [x, y] = at(i);
+        return <g key={i}><circle cx={r1(x)} cy={r1(y)} r="15" className="node" /><circle cx={r1(x)} cy={r1(y)} r="5" className={i % 3 ? "dot" : "dot strong"} /></g>;
       })}
-      <circle cx="400" cy="226" r="27" fill="#d9483f" />
-      <path d="M390 236h20l13 64h-46z" fill="#d9483f" />
     </>
   );
 }
 
-/** Campaign Management: eight modules around one center. */
-function Orbit() {
-  const colors = ["#5b4b8a", "#d9693f", "#2f7f79", "#f7efd9"];
-  return (
-    <>
-      <rect width="800" height="500" fill="#efdcae" />
-      <g fill="none" stroke="#5b4b8a" strokeWidth="3" opacity="0.4">{[104, 178, 262, 356].map((r) => <circle key={r} cx="400" cy="250" r={r} />)}</g>
-      <g className="orbit">
-        {range(8).map((i) => {
-          const c = colors[i % 4];
-          return (
-            <g key={i} transform={`rotate(${i * 45} 400 250)`}>
-              <path d="M400 250V92" stroke="#5b4b8a" strokeWidth="4" />
-              {i % 2 ? <rect x="374" y="46" width="52" height="52" rx="10" fill={c} /> : <circle cx="400" cy="72" r="29" fill={c} />}
-            </g>
-          );
-        })}
-      </g>
-      <circle cx="400" cy="250" r="62" fill="#5b4b8a" />
-      <path d="M382 222v56l46-28z" fill="#efdcae" />
-    </>
-  );
-}
-
-const drawings: Record<string, () => ReactNode> = {
-  "team-developers": Building,
-  "team-pharmaceuticals": Capsule,
-  nidle: Cloth,
-  "government-website": Columns,
-  "medicine-reminder": PillClock,
-  "east-west-university": Book,
-  "team-security": Shield,
-  "campaign-management": Orbit,
+const drawings: Record<string, { hue: number; Drawing: () => ReactNode }> = {
+  "team-developers": { hue: 68, Drawing: Tower },
+  "team-pharmaceuticals": { hue: 182, Drawing: DotCapsule },
+  nidle: { hue: 262, Drawing: Threads },
+  "government-website": { hue: 150, Drawing: Rules },
+  "medicine-reminder": { hue: 28, Drawing: Dial },
+  "east-west-university": { hue: 110, Drawing: Pages },
+  "team-security": { hue: 225, Drawing: Layers },
+  "campaign-management": { hue: 305, Drawing: Network },
 };
 
 export function Art({ slug }: { slug: string }) {
-  const Drawing = drawings[slug];
-  if (!Drawing) return null;
+  const found = drawings[slug];
+  if (!found) return null;
+  const { hue, Drawing } = found;
   return (
-    <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" className="art" aria-hidden>
-      <Drawing />
-    </svg>
+    <div className="art" style={{ "--hue": hue } as CSSProperties}>
+      <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden><Drawing /></svg>
+    </div>
   );
 }
