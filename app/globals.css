@@ -183,13 +183,32 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
 
 .open { overflow: hidden; border-radius: 0.75rem; }
 
-/* Selected work: one quiet background, so the color comes from the screens */
-.work { position: relative; margin-top: clamp(3rem, 5vw, 4.5rem); }
-.work + .work { margin-top: clamp(5.5rem, 11vw, 11rem); }
+/*
+ * Selected work: one quiet background, so the color comes from the screens.
+ * On computers each project, with its text, is exactly one screen tall.
+ */
+.work-title { scroll-margin-top: -0.5rem; }
+.work { position: relative; display: grid; gap: 1rem; }
+.work-title + .work { margin-top: 1.25rem; }
+.work + .work { margin-top: 6rem; }
 .work-screen { overflow: hidden; border-radius: 0.75rem; }
-.work-text { display: grid; gap: 1.25rem; margin-top: clamp(1.5rem, 2.6vw, 2.5rem); }
-.work-name { font-size: clamp(2.2rem, 6vw, 5.75rem); font-weight: 600; line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
-@media (min-width: 64rem) { .work-text { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 4rem; } }
+.work-name { margin-top: 0.5rem; font-size: clamp(2.2rem, 5vw, 5rem); font-weight: 600; line-height: 1; letter-spacing: -0.045em; }
+@media (min-width: 64rem) {
+  .work {
+    --used: 4.25rem; /* the header */
+    --name: min(5vw, 10svh, 5rem);
+    grid-template-columns: min(100% - 18rem, (100svh - var(--used) - var(--name) - 6.5rem) * var(--shape)) minmax(0, 1fr);
+    align-content: center;
+    column-gap: 2.5rem;
+    row-gap: 1.5rem;
+    height: calc(100svh - var(--used));
+    min-height: 26rem;
+  }
+  .work-title + .work { --used: 8.5rem; margin-top: 0; }
+  .work + .work { margin-top: 0; }
+  .work-text { grid-area: 1 / 2; align-self: end; }
+  .work-name { grid-area: 2 / 1 / auto / -1; margin: 0; font-size: var(--name); white-space: nowrap; }
+}
 .more-first .cover { aspect-ratio: 16 / 10; }
 @media (min-width: 48rem) { .more-first .cover { aspect-ratio: 2 / 1; } }
 

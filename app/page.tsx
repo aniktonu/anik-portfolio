@@ -53,28 +53,27 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="work" className="wrap pt-24 sm:pt-36">
-        <h2 className="title">Selected work</h2>
+      <section className="wrap pt-20 sm:pt-28" aria-labelledby="work">
+        <h2 id="work" className="heading work-title">Selected work</h2>
         {featured.map((p) => {
           const { wide } = projectImages(p.slug, p.name);
+          const shape = wide ? wide.width / wide.height : 1.6;
           return (
-            <article key={p.slug} className="work group">
+            <article key={p.slug} className="work group" style={{ "--shape": shape } as CSSProperties}>
               <div className="work-screen">
                 {wide ? (
-                  <div className="cover"><Image src={wide.src} alt={wide.alt} width={wide.width} height={wide.height} sizes="92vw" className="h-auto w-full" /></div>
+                  <div className="cover"><Image src={wide.src} alt={wide.alt} width={wide.width} height={wide.height} sizes="(min-width: 1024px) 75vw, 92vw" className="h-auto w-full" /></div>
                 ) : (
-                  <Cover project={p} sizes="92vw" />
+                  <Cover project={p} sizes="(min-width: 1024px) 75vw, 92vw" />
                 )}
               </div>
+              <h3 className="work-name wide">
+                <Link href={`/work/${p.slug}`} className="after:absolute after:inset-0">{p.name}</Link>
+              </h3>
               <div className="work-text">
-                <h3 className="work-name wide">
-                  <Link href={`/work/${p.slug}`} className="after:absolute after:inset-0">{p.name}</Link>
-                </h3>
-                <div>
-                  <p className="font-semibold">{p.did}</p>
-                  <p className="mt-2 max-w-[44ch] text-soft">{p.summary}</p>
-                  <p className="go mt-5 font-semibold">Read the case study</p>
-                </div>
+                <p className="font-semibold">{p.did}</p>
+                <p className="mt-2 max-w-[44ch] text-soft">{p.summary}</p>
+                <p className="go mt-5 font-semibold">Read the case study</p>
               </div>
             </article>
           );
