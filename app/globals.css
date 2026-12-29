@@ -204,6 +204,39 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
 .more-first .cover { aspect-ratio: 16 / 10; }
 @media (min-width: 48rem) { .more-first .cover { aspect-ratio: 2 / 1; } }
 
+/* The four steps. The line fills from step 1 to step 4 as you scroll. */
+.process { position: relative; display: grid; gap: 2rem; margin-top: 2.75rem; }
+.process li { position: relative; padding-left: 4rem; }
+.process li:not(:last-child)::before, .process li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 1.3125rem;
+  top: 2.75rem;
+  bottom: -2rem;
+  width: 2px;
+  background: var(--line);
+}
+.process li:not(:last-child)::after { background: var(--accent); transform-origin: 0 0; }
+.process-dot {
+  position: absolute;
+  left: 0;
+  top: -0.35rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+@media (min-width: 64rem) {
+  .process { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 4rem; }
+  .process li { padding: 4.25rem 1rem 0 0; }
+  .process-dot { top: 0; }
+  .process li:not(:last-child)::before, .process li:not(:last-child)::after { left: 2.75rem; right: -2rem; top: 1.3125rem; bottom: auto; width: auto; height: 2px; }
+}
+
 /* From Figma to live: two windows of the same project. The whole page moves inside each one. */
 .journey { position: relative; margin-top: clamp(3.5rem, 7vw, 7rem); }
 .journey-windows { position: relative; display: grid; row-gap: 1.75rem; }
@@ -294,6 +327,14 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
 
     .panel-image { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     @keyframes arrive { from { transform: translateY(16%) scale(0.92); } to { transform: none; } }
+
+    .process { view-timeline: --process; }
+    .process li::after { animation: fill-down linear both; animation-timeline: --process; animation-range: cover calc(18% + var(--at) * 9%) cover calc(27% + var(--at) * 9%); }
+    .process-dot { animation: dot-on linear both; animation-timeline: --process; animation-range: cover calc(12% + var(--at) * 9%) cover calc(18% + var(--at) * 9%); }
+    @keyframes fill-down { from { transform: scaleY(0); } }
+    @keyframes fill-across { from { transform: scaleX(0); } }
+    @keyframes dot-on { from { background: var(--panel); color: var(--soft); } }
+    @media (min-width: 64rem) { .process li::after { animation-name: fill-across; } }
 
     /* Inside each window, the page scrolls while you scroll */
     .journey-windows { view-timeline: --journey; }

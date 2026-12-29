@@ -5,7 +5,7 @@ import { Cover } from "@/components/cover";
 import { Journey } from "@/components/journey";
 import { ScrollText } from "@/components/scroll-text";
 import { featured, moreWork } from "@/content/projects";
-import { about, belief, cvs, experience, extras, journeys, site, skills } from "@/content/site";
+import { about, belief, cvs, experience, extras, journeys, process, site, skills } from "@/content/site";
 import { photo, projectImages } from "@/lib/images";
 
 const person = {
@@ -87,7 +87,15 @@ export default function Home() {
       <section id="how" className="mt-28 overflow-x-clip sm:mt-44">
         <div className="wrap">
           <h2 className="title max-w-[17ch]">From a Figma file to a live website</h2>
-          <p className="lead mt-5 max-w-[46ch] text-soft">Two real projects. I worked on the design and the build of both.</p>
+          <ol className="process">
+            {process.map((step, i) => (
+              <li key={step.title} style={{ "--at": i } as CSSProperties}>
+                <span aria-hidden className="process-dot">{i + 1}</span>
+                <h3 className="heading">{step.title}</h3>
+                <p className="mt-2 max-w-[28ch] text-soft">{step.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
         {journeys.map((j) => <Journey key={j.slug} {...j} pages={projectImages(j.slug, j.name).pages} />)}
       </section>

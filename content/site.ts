@@ -18,6 +18,14 @@ export const cvs = [
   { label: "UI/UX Designer and Web Developer", file: "/cv/Anik-Hasan-Ahmed-Designer-and-Web-Developer-CV.pdf" },
 ];
 
+// The four steps above the "Figma to live" projects.
+export const process = [
+  { title: "Create the idea", text: "I turn the brief into a first version in Figma." },
+  { title: "Make it perfect", text: "I refine the layout, type and colors as feedback comes in." },
+  { title: "Develop it", text: "I build it in WordPress, for computers and phones." },
+  { title: "Take it live", text: "The site goes online, and people start using it." },
+];
+
 // The "Figma to live" section. The pictures are page-*.webp in each project's image folder.
 export const journeys = [
   {
@@ -26,8 +34,8 @@ export const journeys = [
     url: "teampharmabd.com",
     part: "All of the design and the WordPress build",
     text: "The client had never had a website. I started with this first version in Figma. The requirements changed many times, and the design changed with them.",
-    designNote: "My first version in Figma",
-    liveNote: "The website today",
+    designNote: "Step 1: the idea, my first version in Figma",
+    liveNote: "Step 4: the live website today",
   },
   {
     slug: "team-security",
@@ -35,8 +43,8 @@ export const journeys = [
     url: "teamsecurity.com.bd",
     part: "Half of the Figma design and the WordPress build",
     text: "I did about half of the design in Figma, then built the site in WordPress. Phones don’t get a shrunken computer screen. They get their own photos and their own layout.",
-    designNote: "The Figma design",
-    liveNote: "The website today",
+    designNote: "The design in Figma",
+    liveNote: "Step 4: the live website today",
   },
 ];
 
