@@ -1,0 +1,50 @@
+import { createHash } from "node:crypto";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { imageSize } from "image-size";
+
+export type SiteImage = { src: string; width: number; height: number; alt: string };
+
+const IMAGE = /\.(jpe?g|png|webp|avif)$/i;
+const publicDir = path.join(process.cwd(), "public");
+
+function read(folder: string, file: string, alt: string): SiteImage {
+  const data = readFileSync(path.join(publicDir, folder, file));
+  const { width, height } = imageSize(data);
+  // The version changes with the picture, so a replaced image never shows an old cached copy.
+  const version = createHash("sha256").update(data).digest("hex").slice(0, 8);
+  const src = `/${path.posix.join(folder, encodeURIComponent(file))}?v=${version}`;
+  return { src, width, height, alt };
+}
+
+/** Turns "02-live-monitor.png" into "live monitor". */
+const describe = (file: string) =>
+  file.replace(IMAGE, "").replace(/^\d+[-_ ]*/, "").replace(/[-_]+/g, " ").trim();
+
+/**
+ * Finds a project's images when the site is built.
+ * cover.* is the large picture. Every other image goes in the gallery, in name order.
+ */
+export function projectImages(slug: string, name: string) {
+  const folder = `projects/${slug}`;
+  const dir = path.join(publicDir, folder);
+  const files = existsSync(dir) ? readdirSync(dir).filter((f) => IMAGE.test(f)).sort() : [];
+  const cover = files.find((f) => /^cover\./i.test(f));
+  return {
+    cover: cover ? read(folder, cover, `${name} cover`) : null,
+    gallery: files
+      .filter((f) => f !== cover)
+      .map((f) => read(folder, f, [name, describe(f)].filter(Boolean).join(": "))),
+  };
+}
+
+/**
+ * Finds your photos in public/ when the site is built.
+ * "portrait-cutout" (no background) or "portrait" goes at the top of the home page.
+ * "portrait-about" goes in About.
+ */
+export function photo(name: "portrait-cutout" | "portrait" | "portrait-about"): SiteImage | null {
+  const file = readdirSync(publicDir).find((f) => IMAGE.test(f) && f.replace(IMAGE, "") === name);
+  if (!file) return null;
+  return read("", file, "Anik Hasan Ahmed");
+}
