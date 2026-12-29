@@ -16,18 +16,18 @@ export function Header() {
       <Link href="/" className="text-lg font-bold tracking-tight">
         Anik Hasan Ahmed
       </Link>
-      <nav aria-label="Main" className="order-3 w-full sm:order-2 sm:ml-auto sm:w-auto">
+      <nav aria-label="Main" className="order-3 w-full md:order-2 md:ml-auto md:w-auto">
         <ul className="-mx-2 flex flex-wrap">
           {links.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className="block px-2 py-2 decoration-2 underline-offset-8 hover:text-accent hover:underline sm:px-3">
+              <Link href={l.href} className="block px-2 py-2 decoration-2 underline-offset-8 hover:text-accent hover:underline md:px-3">
                 {l.label}
               </Link>
             </li>
           ))}
         </ul>
       </nav>
-      <div className="order-2 sm:order-3">
+      <div className="order-2 md:order-3">
         <ThemeToggle />
       </div>
       </div>
