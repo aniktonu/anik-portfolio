@@ -59,7 +59,7 @@ export default function Home() {
           <div className="works">
             {projects.filter((p) => p.onHome !== false).map((p, i) => (
               <article key={p.slug} className="work group">
-                <div className="work-art"><Thumb project={p} sizes={i === 0 ? "92vw" : "(min-width: 640px) 46vw, 92vw"} /></div>
+                <Thumb project={p} sizes={i === 0 ? "92vw" : "(min-width: 640px) 46vw, 92vw"} />
                 <div className="work-text">
                   <h3 className="heading">
                     <Link href={`/work/${p.slug}`} className="after:absolute after:inset-0"><span className="under">{p.name}</span></Link>
