@@ -167,10 +167,10 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
 .shot img { transition: scale 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .group:hover .shot img { scale: 1.025; }
 .group:hover .btn { background-size: 100% 100%; color: var(--page); }
-/* Point at one project and the others go soft. The fade is inside "filter" because the scroll effect controls opacity. */
+/* Point at one project and a soft veil in the page color covers the others. The fade is inside "filter" because the scroll effect controls opacity. */
 .work { transition: filter 0.9s ease-out; }
 @media (hover: hover) {
-  .works:has(.group:hover) .work:not(:hover) { filter: blur(2px) opacity(0.6); }
+  .works:has(.group:hover) .work:not(:hover) { filter: blur(1.5px) opacity(0.4); }
 }
 .work:has(a:focus-visible) .shot { outline: 3px solid var(--accent); outline-offset: 4px; }
 .work-name { margin-top: 1.5rem; }
