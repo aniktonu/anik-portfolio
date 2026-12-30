@@ -64,7 +64,7 @@ export const skills = [
 ];
 
 export const extras = [
-  { title: "Documentation", text: "SRS documents, user manuals and website content." },
+  { title: "Writing", text: "Website content for some projects. In the past, SRS documents and user manuals too." },
   { title: "AI-assisted work", text: "Quick prototypes, help with code, and AI agents connected to WordPress. I check everything myself." },
   { title: "Basic IT support", text: "Windows, Wi-Fi, IP cameras, printers and business email." },
   { title: "Learning now", text: "React and Next.js. This website is my first project with them." },

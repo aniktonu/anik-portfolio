@@ -5,7 +5,7 @@ export type Project = {
   slug: string;
   name: string;
   /** What Anik did, in a few words. */
-  did: "Design" | "Build" | "Design and build" | "Co-design";
+  did: "Design" | "Build" | "Design and build" | "Design, build and content" | "Co-design";
   /** When it was made. Leave out if not sure. */
   years?: string;
   summary: string;
@@ -47,7 +47,7 @@ export const projects: Project[] = [
   {
     slug: "team-pharmaceuticals",
     name: "Team Pharmaceuticals",
-    did: "Design and build",
+    did: "Design, build and content",
     years: "2025 to 2026",
     summary: "The company’s first website. I started with no old site and no documents, then researched, wrote, designed and built all 14 pages.",
     caseStudy: {

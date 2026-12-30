@@ -1,4 +1,4 @@
-import { Fragment, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Journey } from "@/components/journey";
@@ -44,7 +44,7 @@ export default function Home() {
           <span className="hero-line"><span className="mask"><span className="rise" style={delay(0.28)}>Developer</span></span></span>
         </h1>
         <div className="hero-foot appear" style={delay(0.7)}>
-          <p className="lead text-soft"><span className="text-ink">I’m Anik Hasan Ahmed.</span> I <strong className="key">design interfaces</strong>, <strong className="key">develop websites</strong> and <strong className="key">write project documentation</strong>. Some projects need one of these, some need all three. I’ve worked at Intellier Limited in Bangladesh since 2022.</p>
+          <p className="lead text-soft"><span className="text-ink">I’m Anik Hasan Ahmed.</span> I <strong className="key">design interfaces</strong> and <strong className="key">develop websites</strong>. For some projects I also <strong className="key">write the content</strong>, and I’ve written <strong className="key">SRS documents</strong> and user manuals. I’ve worked at Intellier Limited in Bangladesh since 2022.</p>
           <div className="flex flex-wrap gap-3">
             <a href="#work" className="btn btn-solid">See my work</a>
             <a href="#cv" className="btn">Get my CV</a>
@@ -62,7 +62,7 @@ export default function Home() {
               <div className="work-name">
                 <h3 className="heading"><Link href={`/work/${p.slug}`} className="after:absolute after:inset-0">{p.name}</Link></h3>
                 <p className="mt-2 tabular-nums text-soft">
-                  {p.did.split(" and ").map((word, i) => <Fragment key={word}>{i > 0 && " and "}<strong className="role">{word}</strong></Fragment>)}
+                  {p.did.split(/(, | and )/).map((part, i) => i % 2 ? part : <strong key={part} className="role">{part}</strong>)}
                   {p.years && <>, <span className="whitespace-nowrap">{p.years}</span></>}
                 </p>
               </div>
