@@ -3,7 +3,7 @@
 
 /** Images are names in public/projects/<slug>/story/, without ".webp". */
 export type Block =
-  | { kind: "text"; title: string; text: string[] }
+  | { kind: "text"; title: string; text: string[]; pair?: { image: string; caption: string }[] }
   | { kind: "pages"; title: string; text: string; file: string; url: string; design: string; live: string; designNote: string; liveNote: string }
   | { kind: "features"; title: string; items: { title: string; text: string; image: string; alt: string }[] }
   | { kind: "phones"; title: string; text: string; images: { image: string; alt: string }[] }
@@ -51,7 +51,7 @@ export const projects: Project[] = [
       story: [
         { kind: "text", title: "Two kinds of visitors", text: ["Team Developers talks to people who want a home, and to landowners who want to build on their land. The website has to help both, without confusing either."] },
         { kind: "pages", title: "The first version", text: "I designed the homepage in Figma, then built the website in WordPress with custom post types, map popups, on-page SEO and schema.", file: "Homepage, version 1", url: "tdl.com.bd", design: "figma-2025", live: "site-2025", designNote: "The first design in Figma", liveNote: "The first website, handed over in 2025" },
-        { kind: "text", title: "Why it needed to change", text: ["The client asked for something more modern, different and clean.", "The first homepage tried to say everything at once: fourteen sections, with the homes behind tabs and filters. For the new one I kept what helps people decide. It has eight."] },
+        { kind: "text", title: "Why it needed to change", text: ["The client asked for something more modern, different and clean.", "The first homepage tried to say everything at once: fourteen sections, with the homes behind tabs and filters. For the new one I kept what helps people decide. It has eight."], pair: [{ image: "laptop-1", caption: "Before: the first homepage" }, { image: "laptop-2", caption: "After: the new homepage" }] },
         { kind: "pages", title: "The new version", text: "The Figma file set the direction: a calm serif, a soft background, gold for actions and large pictures of the buildings. I kept refining it while building, so the website has already moved on from the file.", file: "Homepage, version 2", url: "new.tdl.com.bd", design: "figma-2026", live: "site-2026", designNote: "The new design in Figma", liveNote: "The new website, in development" },
         {
           kind: "features",

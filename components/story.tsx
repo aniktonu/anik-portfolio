@@ -14,7 +14,26 @@ function Intro({ title, text }: { title: string; text: string | string[] }) {
 }
 
 function StoryBlock({ block: b, project: { slug, name } }: { block: Block; project: Project }) {
-  if (b.kind === "text") return <Intro {...b} />;
+  if (b.kind === "text") {
+    return (
+      <>
+        <Intro title={b.title} text={b.text} />
+        {b.pair && (
+          <div className="pair">
+            {b.pair.map(({ image: file, caption }) => {
+              const image = storyImage(slug, file, caption);
+              return (
+                <figure key={file}>
+                  <Image src={image.src} alt={image.alt} width={image.width} height={image.height} quality={90} sizes="(min-width: 768px) 46vw, 92vw" />
+                  <figcaption>{caption}</figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        )}
+      </>
+    );
+  }
 
   if (b.kind === "pages") {
     return (
