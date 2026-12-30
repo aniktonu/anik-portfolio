@@ -6,6 +6,8 @@ export type Project = {
   name: string;
   /** What Anik did, in a few words. */
   did: "Design" | "Build" | "Design and build" | "Co-design";
+  /** When it was made. Leave out if not sure. */
+  years?: string;
   summary: string;
   /** Set to false to keep a project off the home page. Its own page stays. */
   onHome?: false;
@@ -24,6 +26,7 @@ export const projects: Project[] = [
     slug: "team-developers",
     name: "Team Developers",
     did: "Design and build",
+    years: "2025 to 2026",
     summary: "A real estate website where buyers can compare projects and landowners can offer their land.",
     caseStudy: {
       intro: "A real estate website in Dhaka that I designed and built in 2025, and am now rebuilding.",
@@ -45,6 +48,7 @@ export const projects: Project[] = [
     slug: "team-pharmaceuticals",
     name: "Team Pharmaceuticals",
     did: "Design and build",
+    years: "2025 to 2026",
     summary: "The company’s first website. I started with no old site and no documents, then researched, wrote, designed and built all 14 pages.",
     caseStudy: {
       intro: "The company’s first website, taken from a conversation to a live site.",
@@ -67,6 +71,7 @@ export const projects: Project[] = [
     slug: "nidle",
     name: "Nidle Smart Factory",
     did: "Design",
+    years: "2023 to 2025",
     summary: "A web application for garment factories. It grew from 5 pages to more than 20, with one component library holding it together.",
     caseStudy: {
       intro: "A web application for the ready-made garment industry, covering production, quality, IoT devices and factory data.",
@@ -111,6 +116,7 @@ export const projects: Project[] = [
     slug: "medicine-reminder",
     name: "Medicine Reminder",
     did: "Design",
+    years: "2025",
     summary: "A mobile app for doses, prescriptions and doctor appointments.",
     caseStudy: {
       intro: "A mobile app for Team Pharmaceuticals that helps people take the right medicine at the right time.",
@@ -132,6 +138,7 @@ export const projects: Project[] = [
     slug: "east-west-university",
     name: "East West University",
     did: "Co-design",
+    years: "2024",
     summary: "A university website of more than 20 pages.",
     caseStudy: {
       intro: "A university website with a main landing page, and a separate landing page for each department.",
@@ -153,6 +160,7 @@ export const projects: Project[] = [
     slug: "team-security",
     name: "Team Security Services",
     did: "Design and build",
+    years: "2025 to 2026",
     summary: "A security company’s website. I did half of the Figma design, then built it in WordPress.",
     caseStudy: {
       intro: "A company website for a security services provider in Bangladesh.",

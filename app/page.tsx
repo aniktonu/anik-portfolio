@@ -61,12 +61,17 @@ export default function Home() {
               <article key={p.slug} className="work group">
                 <Thumb project={p} sizes={i === 0 ? "92vw" : "(min-width: 640px) 46vw, 92vw"} />
                 <div className="work-text">
-                  <h3 className="heading">
-                    <Link href={`/work/${p.slug}`} className="after:absolute after:inset-0"><span className="under">{p.name}</span></Link>
-                  </h3>
-                  <p className="text-soft">{p.did}</p>
+                  <div>
+                    <h3 className="work-name">
+                      <Link href={`/work/${p.slug}`} className="after:absolute after:inset-0">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12" /></svg>
+                        <span>{p.name}</span>
+                      </Link>
+                    </h3>
+                    <p className="mt-2 max-w-[44ch] text-soft">{p.summary}</p>
+                  </div>
+                  <p className="work-tags text-soft"><span>{p.did}</span>{p.years && <span>{p.years}</span>}</p>
                 </div>
-                <p className="mt-2 max-w-[52ch] text-soft">{p.summary}</p>
               </article>
             ))}
           </div>
