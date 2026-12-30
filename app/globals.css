@@ -299,6 +299,8 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
 }
 
 /* A longer project page (components/story.tsx) */
+/* The windows slide in from the side, so clip them at the edge of the screen. */
+.story { margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%); overflow-x: clip; }
 .story > section { margin-top: clamp(5.5rem, 11vw, 11rem); }
 .story .journey { margin-top: 0; }
 .story .journey-windows { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
@@ -307,6 +309,14 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
 .features { display: grid; gap: clamp(3.5rem, 7vw, 7rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
 .feature { display: grid; gap: 1.75rem 2rem; }
 .feature img { width: 100%; height: auto; border-radius: 0.75rem; box-shadow: 0 0 0 1px var(--line); }
+.phones { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(1.25rem, 4vw, 4rem); }
+.phones > div { grid-column: 1 / -1; }
+.phones img { width: 100%; max-width: 20rem; height: auto; border-radius: clamp(1.4rem, 5vw, 2.4rem); box-shadow: 0 0 0 0.4rem #0c0d0f, 0 0 0 0.47rem #4a4c52, 0 1.5rem 4rem rgb(0 0 0 / 0.35); }
+@media (min-width: 64rem) {
+  .phones { grid-template-columns: 1fr 20rem 20rem; align-items: center; }
+  .phones > div { grid-column: auto; }
+  .phones img:last-child { margin-top: 6rem; }
+}
 .day-night { position: relative; overflow: hidden; margin-top: clamp(2.5rem, 5vw, 4.5rem); border-radius: 0.75rem; }
 .day-night-top { clip-path: inset(0 0 0 50%); }
 @media (min-width: 64rem) {

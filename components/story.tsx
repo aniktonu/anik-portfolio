@@ -53,6 +53,21 @@ function StoryBlock({ block: b, project: { slug, name } }: { block: Block; proje
     );
   }
 
+  if (b.kind === "phones") {
+    return (
+      <div className="phones">
+        <div>
+          <h2 className="title">{b.title}</h2>
+          <p className="lead mt-6 max-w-[34ch] text-soft">{b.text}</p>
+        </div>
+        {b.images.map(({ image: file, alt }) => {
+          const image = storyImage(slug, file, alt);
+          return <Image key={file} src={image.src} alt={alt} width={image.width} height={image.height} quality={90} sizes="(min-width: 768px) 20rem, 44vw" />;
+        })}
+      </div>
+    );
+  }
+
   if (b.kind === "modes") {
     const { cover, night } = projectImages(slug, name);
     if (!cover || !night) return null;

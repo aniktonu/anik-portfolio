@@ -6,6 +6,7 @@ export type Block =
   | { kind: "text"; title: string; text: string[] }
   | { kind: "pages"; title: string; text: string; file: string; url: string; design: string; live: string; designNote: string; liveNote: string }
   | { kind: "features"; title: string; items: { title: string; text: string; image: string; alt: string }[] }
+  | { kind: "phones"; title: string; text: string; images: { image: string; alt: string }[] }
   | { kind: "modes"; title: string; text: string }
   | { kind: "status"; title: string; text: string; done: string[]; next: string[] };
 
@@ -39,7 +40,7 @@ export const projects: Project[] = [
     years: "2025 to 2026",
     summary: "A real estate website where buyers can compare projects and landowners can offer their land.",
     caseStudy: {
-      intro: "A real estate website in Dhaka, designed and built twice. The first version went live in 2025. The second is simpler and cleaner, and I’m building it now.",
+      intro: "A real estate website in Dhaka, designed and built twice. I handed over the first version in 2025. The second is simpler and cleaner, and I’m building it now.",
       facts: [
         { label: "My role", value: "Design and development, on my own" },
         { label: "Built with", value: "Figma, WordPress, Elementor" },
@@ -49,9 +50,9 @@ export const projects: Project[] = [
       sections: [],
       story: [
         { kind: "text", title: "Two kinds of visitors", text: ["Team Developers talks to people who want a home, and to landowners who want to build on their land. The website has to help both, without confusing either."] },
-        { kind: "pages", title: "The first version", text: "I designed the homepage in Figma, then built the website in WordPress with custom post types, map popups, on-page SEO and schema.", file: "Homepage, 2025", url: "tdl.com.bd", design: "figma-2025", live: "site-2025", designNote: "The 2025 design in Figma", liveNote: "The 2025 website" },
+        { kind: "pages", title: "The first version", text: "I designed the homepage in Figma, then built the website in WordPress with custom post types, map popups, on-page SEO and schema.", file: "Homepage, version 1", url: "tdl.com.bd", design: "figma-2025", live: "site-2025", designNote: "The first design in Figma", liveNote: "The first website, handed over in 2025" },
         { kind: "text", title: "Why it needed to change", text: ["The client asked for something more modern, different and clean.", "The first homepage tried to say everything at once: fourteen sections, with the homes behind tabs and filters. For the new one I kept what helps people decide. It has eight."] },
-        { kind: "pages", title: "The new version", text: "The Figma file set the direction: a calm serif, a soft background, gold for actions and large pictures of the buildings. I kept refining it while building, so the website has already moved on from the file.", file: "Homepage, 2026", url: "new.tdl.com.bd", design: "figma-2026", live: "site-2026", designNote: "The new design in Figma", liveNote: "The new website, in development" },
+        { kind: "pages", title: "The new version", text: "The Figma file set the direction: a calm serif, a soft background, gold for actions and large pictures of the buildings. I kept refining it while building, so the website has already moved on from the file.", file: "Homepage, version 2", url: "new.tdl.com.bd", design: "figma-2026", live: "site-2026", designNote: "The new design in Figma", liveNote: "The new website, in development" },
         {
           kind: "features",
           title: "What works better now",
@@ -63,6 +64,7 @@ export const projects: Project[] = [
             { title: "Contact starts with a question", text: "People choose what it’s about, then get the right next step, such as WhatsApp or the list of homes.", image: "contact", alt: "The contact page, asking what it is about" },
           ],
         },
+        { kind: "phones", title: "On a phone", text: "The building stays in view and the main buttons stay within reach of a thumb. The row of buildings moves sideways.", images: [{ image: "phone-home", alt: "The new homepage on a phone" }, { image: "phone-projects", alt: "The new projects page on a phone" }] },
         { kind: "modes", title: "Day and night", text: "The buildings change with the mode, not only the colors. It runs on a WordPress plugin I made." },
         { kind: "status", title: "Where it is now", text: "The new website uses WordPress and Elementor. The only other plugin is my own, for day and night mode.", done: ["Homepage", "Projects", "Project details", "Contact", "Menu and footer"], next: ["About us", "Gallery", "Newsroom", "Career"] },
       ],
