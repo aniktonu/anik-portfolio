@@ -147,19 +147,26 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
 .hero-name { font-size: 18.4vw; font-weight: 600; line-height: 0.9; letter-spacing: -0.06em; margin-top: 1.25rem; }
 .mask { display: inline-block; overflow: clip; overflow-clip-margin: 0.04em; padding: 0.06em 0.05em 0.12em 0; margin: -0.06em -0.05em -0.12em 0; }
 .rise { display: inline-block; }
-.hero-photo { position: relative; z-index: 1; width: min(100%, 26rem); margin: -3.5vw auto 0; }
+.hero-photo { position: relative; z-index: 1; width: min(62%, 17rem); margin: -3.5vw auto 0; }
 .hero-photo::before {
   content: "";
   position: absolute;
   inset: 8% -45% 0;
   z-index: -1;
   background: radial-gradient(closest-side, var(--glow), transparent);
+  opacity: 0.6;
 }
 .hero-photo img {
   display: block;
   width: 100%;
   height: auto;
+  filter: saturate(0.85);
 }
+[data-theme="dark"] .hero-photo img { filter: saturate(0.85) brightness(0.86); }
+.hero-role { font-stretch: 112%; font-size: clamp(1.9rem, 2.9vw, 2.9rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
+/* By day the shirt has soft edges and stands on a thin line. */
+:root:not([data-theme="dark"]) .hero-photo img { mask: linear-gradient(90deg, transparent 1%, #000 9% 91%, transparent 99%), linear-gradient(#000 62%, transparent 62%); }
+:root:not([data-theme="dark"]) .hero-photo::after { content: ""; position: absolute; right: -8%; bottom: 0; left: -8%; height: 1px; background: linear-gradient(90deg, transparent, var(--line) 20% 80%, transparent); }
 /* At night the shirt fades into the page. */
 [data-theme="dark"] .hero-photo img { mask: linear-gradient(90deg, transparent, #000 14% 86%, transparent), linear-gradient(#000 62%, transparent 62%); }
 .hero-left { position: relative; z-index: 2; margin-top: 1.75rem; }
@@ -169,11 +176,14 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
 @media (min-width: 48rem) {
   .hero-name { display: flex; justify-content: space-between; margin-top: clamp(0.5rem, 3svh, 2.5rem); font-size: min(9.75vw, 8.75rem); letter-spacing: -0.05em; white-space: nowrap; }
 }
-@media (min-width: 64rem) {
-  .hero { height: calc(100svh - 4.25rem); min-height: 34rem; max-height: 62rem; }
-  .hero-photo { position: absolute; bottom: 0; left: 50%; width: auto; height: min(calc(100% - 7.6vw), 48vw); aspect-ratio: 940 / 1100; margin: 0; translate: -50% 0; }
-  .hero-left, .hero-right { position: absolute; bottom: clamp(2rem, 6svh, 4rem); width: min(23vw, 21rem); margin: 0; }
-  .hero-right { right: clamp(1.25rem, 4vw, 4rem); }
+@media (min-width: 75rem) {
+  /* The photo is small, and the top of Selected work shows below. The name sits just behind the hair at any size. */
+  .hero { --photo: min(58svh, 33vw, 30.5rem); height: calc(84svh - 4.25rem); min-height: calc(var(--photo) + 8vw); max-height: 52rem; }
+  .hero-name { position: absolute; right: clamp(1.25rem, 4vw, 4rem); left: clamp(1.25rem, 4vw, 4rem); bottom: calc(var(--photo) - min(2.4vw, 2.2rem)); margin: 0; }
+  .hero-photo { position: absolute; bottom: 0; left: 50%; width: auto; height: var(--photo); aspect-ratio: 940 / 1100; margin: 0; translate: -50% 0; }
+  .hero-left, .hero-right { position: absolute; bottom: clamp(1.5rem, 5svh, 3.5rem); margin: 0; }
+  .hero-left { width: min(31vw, 28rem); }
+  .hero-right { right: clamp(1.25rem, 4vw, 4rem); width: min(24vw, 21rem); }
 }
 
 .open { overflow: hidden; border-radius: 0.75rem; }

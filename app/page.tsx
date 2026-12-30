@@ -38,11 +38,11 @@ export default function Home() {
         </h1>
         {portrait && (
           <div className="hero-photo">
-            <Image src={portrait.src} alt={portrait.alt} width={portrait.width} height={portrait.height} preload sizes="(min-width: 768px) 45vw, 90vw" />
+            <Image src={portrait.src} alt={portrait.alt} width={portrait.width} height={portrait.height} preload sizes="(min-width: 1200px) 27rem, 19rem" />
           </div>
         )}
         <div className="hero-left appear" style={delay(0.55)}>
-          <p className="heading">UI/UX Designer and Web Developer</p>
+          <p className="hero-role">UI/UX Designer and Web Developer</p>
         </div>
         <div className="hero-right appear" style={delay(0.7)}>
           <p>I design interfaces, develop websites and write project documentation. Some projects need one of these, some need all three. I’ve worked at Intellier Limited in Bangladesh since 2022.</p>
@@ -53,7 +53,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="work" className="wrap pt-20 sm:pt-28">
+      <section id="work" className="wrap pt-16 sm:pt-20">
         <h2 className="title">Selected work</h2>
         <p className="lead mt-5 max-w-[46ch] text-soft">Websites, web applications and a mobile app. Some I designed, some I also built.</p>
         <div className="works">
