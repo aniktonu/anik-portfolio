@@ -12,6 +12,8 @@
   --on-accent: #ffffff;
   --glow: #ffffff;
   --soft-bg: #efeee9;
+  --board: #dddcd6;
+  --board-light: #ebeae5;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -24,6 +26,8 @@
   --on-accent: #10141f;
   --glow: #3b3f47;
   --soft-bg: #202328;
+  --board: #292c32;
+  --board-light: #3b3f47;
 }
 
 @theme inline {
@@ -180,11 +184,30 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
 
 .open { overflow: hidden; border-radius: 0.75rem; }
 
-/* Selected work: real screens in one shared frame (components/thumb.tsx) */
+/* Selected work: one large tile, then pairs. Every tile is the same quiet board (components/thumb.tsx). */
 .soft { background: var(--soft-bg); }
 .works { display: grid; gap: 3.5rem 2rem; margin-top: clamp(2.5rem, 4vw, 4rem); }
 .work { position: relative; }
-.work-art { overflow: hidden; border-radius: 0.75rem; aspect-ratio: 16 / 10; }
+.work-art { overflow: hidden; border-radius: 0.75rem; aspect-ratio: 3 / 2; }
+.work-text { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; margin-top: 1.35rem; }
+.work-text p { flex: none; }
+.board { position: relative; width: 100%; height: 100%; container-type: size; background: radial-gradient(75% 85% at 50% 45%, var(--board-light), var(--board)); }
+.still, .board-screen { position: absolute; inset: 0; transition: opacity 0.6s ease-out, scale 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.board-screen { display: grid; place-items: center; }
+.shot { position: relative; height: 74cqh; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 0.5rem; box-shadow: 0 0 0 1px rgb(127 127 127 / 0.18), 0 1.5rem 3.5rem -1rem rgb(0 0 0 / 0.35); }
+.shot-phones { height: 86cqh; overflow: visible; border-radius: 0; box-shadow: none; }
+.has-still .board-screen { opacity: 0; scale: 0.98; background: radial-gradient(75% 85% at 50% 45%, var(--board-light), var(--board)); }
+@media (hover: hover) {
+  .group:hover .has-still .board-screen { opacity: 1; scale: 1; }
+  .group:hover .board:not(.has-still) .board-screen { scale: 1.02; }
+}
+.group:has(a:focus-visible) .has-still .board-screen { opacity: 1; scale: 1; }
+@media (min-width: 40rem) {
+  .works { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 5rem; }
+  .work:first-child { grid-column: 1 / -1; }
+  .work:first-child .work-art { aspect-ratio: 2 / 1; }
+}
+
 /* Each cover: a soft tint with thin lines, made from one hue */
 .art {
   --wash-1: oklch(96.5% 0.018 var(--hue));
@@ -201,24 +224,7 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
   --thin: oklch(83% 0.055 var(--hue));
   --mark: oklch(76% 0.12 var(--hue));
 }
-/* The same frame, angle and size for every real screen. It turns to face you on hover. */
-.art { position: relative; overflow: hidden; container-type: size; perspective: 260cqh; }
-.screen {
-  position: absolute;
-  top: 13cqh;
-  left: 9cqw;
-  height: 100cqh;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-radius: 2.2cqh;
-  transform-origin: 0 40%;
-  transform: rotateX(7deg) rotateY(-13deg) rotateZ(1.5deg);
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 3cqh 9cqh -2cqh oklch(30% 0.07 var(--hue) / 0.45);
-  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.screen-phones { height: 118cqh; border-radius: 0; overflow: visible; box-shadow: none; filter: drop-shadow(0 3cqh 4cqh oklch(30% 0.07 var(--hue) / 0.4)); }
-[data-theme="dark"] .screen:not(.screen-phones) { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 3cqh 9cqh -2cqh rgb(0 0 0 / 0.65); }
-.group:hover .screen { transform: none; }
+.art { position: relative; overflow: hidden; }
 .art svg { display: block; width: 100%; height: 100%; fill: none; stroke: var(--thin); stroke-width: var(--pen, 1.15); stroke-linecap: round; stroke-linejoin: round; transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .group:hover .art svg { transform: scale(1.045); }
 .art .faint { opacity: 0.4; }
@@ -228,18 +234,6 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
 .art .dot { fill: var(--thin); stroke: none; }
 .art .dot.strong { fill: var(--mark); }
 .art .node { fill: var(--wash-1); }
-.work:nth-child(n + 5) .art { --pen: 1.9; }
-@media (min-width: 40rem) { .works { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* Two columns: an odd last project takes the whole row */
-@media (min-width: 40rem) and (max-width: 63.99rem) { .work:last-child:nth-child(odd) { grid-column: 1 / -1; } .work:last-child:nth-child(odd) .work-art { aspect-ratio: 2 / 1; } }
-@media (min-width: 64rem) {
-  .works { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 4.5rem; }
-  .work { grid-column: span 4; }
-  .work:nth-child(1), .work:nth-child(4) { grid-column: span 7; }
-  .work:nth-child(2), .work:nth-child(3) { grid-column: span 5; }
-  .work:nth-child(-n + 4) .work-art { aspect-ratio: auto; height: clamp(20rem, 33vw, 31rem); }
-  .work:nth-child(n + 5) .work-art { aspect-ratio: 3 / 2; }
-}
 
 /* The four steps. The line fills from step 1 to step 4 as you scroll. */
 .process { position: relative; display: grid; gap: 2rem; margin-top: 2.75rem; }
@@ -365,9 +359,9 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
     .open { animation: open linear both; animation-timeline: view(); animation-range: entry 10% cover 38%; }
     @keyframes open { from { clip-path: inset(14% 9% round 1.5rem); } to { clip-path: inset(0 round 0.75rem); } }
 
-    /* Covers open as you reach them */
-    .work-art { animation: open linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
-
+    /* Projects fade in softly as you reach them */
+    .work { animation: work-in linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    @keyframes work-in { from { opacity: 0; transform: translateY(2rem); } }
 
     .process { view-timeline: --process; }
     .process li::after { animation: fill-down linear both; animation-timeline: --process; animation-range: cover calc(18% + var(--at) * 9%) cover calc(27% + var(--at) * 9%); }

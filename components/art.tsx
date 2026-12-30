@@ -174,7 +174,7 @@ const drawings: Record<string, { hue: number; Drawing: () => ReactNode }> = {
 };
 
 /** The soft colored board that every project cover sits on. */
-export function Stage({ slug, children }: { slug: string; children: ReactNode }) {
+function Stage({ slug, children }: { slug: string; children: ReactNode }) {
   return <div className="art" style={{ "--hue": drawings[slug]?.hue ?? 250 } as CSSProperties}>{children}</div>;
 }
 

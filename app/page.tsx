@@ -57,14 +57,16 @@ export default function Home() {
         <div className="wrap py-20 sm:py-28">
           <h2 className="title">Selected work</h2>
           <div className="works">
-            {projects.filter((p) => p.onHome !== false).map((p) => (
+            {projects.filter((p) => p.onHome !== false).map((p, i) => (
               <article key={p.slug} className="work group">
-                <div className="work-art"><Thumb project={p} sizes="(min-width: 1024px) 56vw, (min-width: 640px) 60vw, 110vw" /></div>
-                <h3 className="heading mt-5">
-                  <Link href={`/work/${p.slug}`} className="after:absolute after:inset-0"><span className="under">{p.name}</span></Link>
-                </h3>
-                <p className="mt-1.5 font-medium">{p.did}</p>
-                <p className="mt-1.5 max-w-[52ch] text-soft">{p.summary}</p>
+                <div className="work-art"><Thumb project={p} sizes={i === 0 ? "92vw" : "(min-width: 640px) 46vw, 92vw"} /></div>
+                <div className="work-text">
+                  <h3 className="heading">
+                    <Link href={`/work/${p.slug}`} className="after:absolute after:inset-0"><span className="under">{p.name}</span></Link>
+                  </h3>
+                  <p className="text-soft">{p.did}</p>
+                </div>
+                <p className="mt-2 max-w-[52ch] text-soft">{p.summary}</p>
               </article>
             ))}
           </div>
