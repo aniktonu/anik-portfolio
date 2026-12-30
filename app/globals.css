@@ -298,6 +298,28 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
   .journey-text > :last-child { grid-column: 7 / 12; }
 }
 
+/* A longer project page (components/story.tsx) */
+.story > section { margin-top: clamp(5.5rem, 11vw, 11rem); }
+.story .journey { margin-top: 0; }
+.story .journey-windows { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.story-intro { display: grid; gap: 1.5rem 2rem; }
+.story-intro .lead { max-width: 46ch; }
+.features { display: grid; gap: clamp(3.5rem, 7vw, 7rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.feature { display: grid; gap: 1.75rem 2rem; }
+.feature img { width: 100%; height: auto; border-radius: 0.75rem; box-shadow: 0 0 0 1px var(--line); }
+.day-night { position: relative; overflow: hidden; margin-top: clamp(2.5rem, 5vw, 4.5rem); border-radius: 0.75rem; }
+.day-night-top { clip-path: inset(0 0 0 50%); }
+@media (min-width: 64rem) {
+  .story-intro { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+  .story-intro .title { grid-column: 1 / 7; }
+  .story-intro .lead { grid-column: 7 / 13; padding-top: 0.5rem; }
+  .feature { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; }
+  .feature > div { grid-column: 1 / 5; }
+  .feature img { grid-column: 5 / 13; }
+  .feature:nth-child(even) > div { grid-column: 10 / 13; order: 2; }
+  .feature:nth-child(even) img { grid-column: 1 / 9; }
+}
+
 /* Two skills: Design comes first, then Development joins it as you scroll */
 .skill-name { font-size: clamp(1.75rem, 2.8vw, 2.6rem); }
 
@@ -367,6 +389,10 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
     .phone { animation: slide-up linear both; animation-timeline: --journey; animation-range: entry 40% cover 50%; }
     @keyframes slide-over { from { transform: translate(18%, 8%); } }
     @keyframes slide-up { from { transform: translateY(28%); } }
+
+    /* Day turns into night as you scroll past */
+    .day-night-top { animation: nightfall linear both; animation-timeline: view(); animation-range: cover 30% cover 65%; }
+    @keyframes nightfall { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
 
     /* Two skills. On phones each one comes in as you reach it. */
     .skill { view-timeline: --skill; }

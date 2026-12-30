@@ -19,16 +19,15 @@ function Page({ image, sizes }: { image: SiteImage; sizes: string }) {
   );
 }
 
-/** One project, from its Figma design to the live website. Shows only the windows that have a picture. */
-export function Journey({ name, url, part, text, designNote, liveNote, pages }: Props) {
+/** A Figma file, a browser and a phone. The whole page moves inside each one. Shows only the windows that have a picture. */
+export function PageWindows({ file, url, designNote, liveNote, pages }: Pick<Props, "url" | "designNote" | "liveNote" | "pages"> & { file: string }) {
   const { design, live, phone } = pages;
   const wide = "(min-width: 1024px) 60vw, 92vw";
   return (
-    <article className="journey wrap">
       <div className="journey-windows">
         {design && (
           <figure className="window window-figma">
-            <span aria-hidden className="window-name">{name}, version 1</span>
+            <span aria-hidden className="window-name">{file}</span>
             <div className="corners"><Page image={design} sizes={wide} /></div>
             <figcaption>{designNote}</figcaption>
           </figure>
@@ -48,6 +47,14 @@ export function Journey({ name, url, part, text, designNote, liveNote, pages }: 
           </figure>
         )}
       </div>
+  );
+}
+
+/** One project, from its Figma design to the live website. */
+export function Journey({ name, url, part, text, designNote, liveNote, pages }: Props) {
+  return (
+    <article className="journey wrap">
+      <PageWindows file={`${name}, version 1`} {...{ url, designNote, liveNote, pages }} />
       <div className="journey-text">
         <div>
           <h3 className="heading">{name}</h3>

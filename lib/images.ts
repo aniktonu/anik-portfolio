@@ -58,6 +58,9 @@ export function projectImages(slug: string, name: string) {
   };
 }
 
+/** One picture for a longer project page, from public/projects/<slug>/story/. The build stops if it is missing. */
+export const storyImage = (slug: string, file: string, alt: string) => read(`projects/${slug}/story`, `${file}.webp`, alt);
+
 /**
  * Finds your photos in public/ when the site is built.
  * "portrait-cutout" (no background) or "portrait" goes at the top of the home page.

@@ -1,6 +1,14 @@
 // Every project on the site. To add one, copy a block and change it.
 // Images are not listed here: put them in public/projects/<slug>/ (see README).
 
+/** Images are names in public/projects/<slug>/story/, without ".webp". */
+export type Block =
+  | { kind: "text"; title: string; text: string[] }
+  | { kind: "pages"; title: string; text: string; file: string; url: string; design: string; live: string; designNote: string; liveNote: string }
+  | { kind: "features"; title: string; items: { title: string; text: string; image: string; alt: string }[] }
+  | { kind: "modes"; title: string; text: string }
+  | { kind: "status"; title: string; text: string; done: string[]; next: string[] };
+
 export type Project = {
   slug: string;
   name: string;
@@ -16,6 +24,8 @@ export type Project = {
     intro: string;
     facts: { label: string; value: string; href?: string }[];
     sections: { title: string; text?: string[]; list?: string[] }[];
+    /** A longer page, block by block. When it is here, it replaces "sections" and the gallery. */
+    story?: Block[];
   };
 };
 
@@ -29,18 +39,32 @@ export const projects: Project[] = [
     years: "2025 to 2026",
     summary: "A real estate website where buyers can compare projects and landowners can offer their land.",
     caseStudy: {
-      intro: "A real estate website in Dhaka that I designed and built in 2025, and am now rebuilding.",
+      intro: "A real estate website in Dhaka, designed and built twice. The first version went live in 2025. The second is simpler and cleaner, and I’m building it now.",
       facts: [
-        { label: "My role", value: "Design and build of the 2025 site, redesign and rebuild of the new one" },
-        { label: "Tools", value: "Figma, WordPress, Elementor Pro" },
-        { label: "New site, in progress", value: "new.tdl.com.bd", href: "https://new.tdl.com.bd/" },
-        { label: "2025 site", value: "tdl.com.bd", href: "https://tdl.com.bd/" },
+        { label: "My role", value: "Design and development, on my own" },
+        { label: "Built with", value: "Figma, WordPress, Elementor" },
+        { label: "First website, 2025", value: "tdl.com.bd", href: "https://tdl.com.bd/" },
+        { label: "New website, in development", value: "new.tdl.com.bd", href: "https://new.tdl.com.bd/" },
       ],
-      sections: [
-        { title: "The problem", text: ["The company speaks to two groups: people looking for a home, and landowners who may want to build with them. The site had to serve both without confusing either."] },
-        { title: "What I did", text: ["I designed and built the first site, with custom post types, map popups, on-page SEO and schema.", "Now I’m rebuilding it with a simpler setup: the Hello Elementor theme and Elementor Pro. Buyers can see each project’s size, handover year and availability at a glance. Landowners get their own short form.", "I started the new version from a simple Figma design and refined the details while building."] },
-        { title: "What’s on the new site so far", list: ["Current and completed projects", "A section that takes visitors inside a home as they scroll", "Project locations with directions", "A landowner enquiry form", "Light and dark mode, through the plugin I made for Team Pharmaceuticals"] },
-        { title: "Result", text: ["The new site is online while I finish it."] },
+      sections: [],
+      story: [
+        { kind: "text", title: "Two kinds of visitors", text: ["Team Developers talks to people who want a home, and to landowners who want to build on their land. The website has to help both, without confusing either."] },
+        { kind: "pages", title: "The first version", text: "I designed the homepage in Figma, then built the website in WordPress with custom post types, map popups, on-page SEO and schema.", file: "Homepage, 2025", url: "tdl.com.bd", design: "figma-2025", live: "site-2025", designNote: "The 2025 design in Figma", liveNote: "The 2025 website" },
+        { kind: "text", title: "Why it needed to change", text: ["The client asked for something more modern, different and clean.", "The first homepage tried to say everything at once: fourteen sections, with the homes behind tabs and filters. For the new one I kept what helps people decide. It has eight."] },
+        { kind: "pages", title: "The new version", text: "The Figma file set the direction: a calm serif, a soft background, gold for actions and large pictures of the buildings. I kept refining it while building, so the website has already moved on from the file.", file: "Homepage, 2026", url: "new.tdl.com.bd", design: "figma-2026", live: "site-2026", designNote: "The new design in Figma", liveNote: "The new website, in development" },
+        {
+          kind: "features",
+          title: "What works better now",
+          items: [
+            { title: "The facts come first", text: "Bedrooms, size and handover year are on the card. Buyers can compare homes before opening a page.", image: "card", alt: "The Marwa project card with bedrooms, size and handover year" },
+            { title: "Lights show what’s for sale", text: "Each building is drawn with its own floors. Where the lights are on, homes are still available.", image: "lights", alt: "A row of drawn buildings, some with lit windows" },
+            { title: "Choose a floor", text: "On a project page, buyers move up and down the building, see what each floor offers and ask about that floor.", image: "floor", alt: "A building with floor 6 lit up and its details beside it" },
+            { title: "A short form for landowners", text: "Four simple lines instead of a long form. The land size can be in katha, decimal or bigha.", image: "land", alt: "The landowner form with location, size, name and phone" },
+            { title: "Contact starts with a question", text: "People choose what it’s about, then get the right next step, such as WhatsApp or the list of homes.", image: "contact", alt: "The contact page, asking what it is about" },
+          ],
+        },
+        { kind: "modes", title: "Day and night", text: "The buildings change with the mode, not only the colors. It runs on a WordPress plugin I made." },
+        { kind: "status", title: "Where it is now", text: "The new website uses WordPress and Elementor. The only other plugin is my own, for day and night mode.", done: ["Homepage", "Projects", "Project details", "Contact", "Menu and footer"], next: ["About us", "Gallery", "Newsroom", "Career"] },
       ],
     },
   },

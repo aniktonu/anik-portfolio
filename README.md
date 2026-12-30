@@ -57,3 +57,5 @@ If a project's website has a dark mode, add `cover-night.webp` next to `cover.we
 Each project on the home page shows its real screen on a laptop or phone (`components/thumb.tsx`). The picture is `public/projects/<slug>/thumb.webp`, at 4:3 and 1600 px wide.
 
 A project page with no cover shows a line drawing from `components/art.tsx`.
+
+A longer project page, like Team Developers, uses `story` in `content/projects.ts`. Its pictures are `.webp` files in `public/projects/<slug>/story/`, named as in the story.

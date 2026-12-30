@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cover } from "@/components/cover";
+import { Story } from "@/components/story";
 import { projects } from "@/content/projects";
 import { projectImages, type SiteImage } from "@/lib/images";
 
@@ -47,7 +48,7 @@ export default async function CaseStudyPage({ params }: Props) {
   const project = projects[index];
   if (!project) notFound();
 
-  const { intro, facts, sections } = project.caseStudy;
+  const { intro, facts, sections, story } = project.caseStudy;
   const { cover, design, gallery } = projectImages(slug, project.name);
   const next = projects[(index + 1) % projects.length];
 
@@ -72,7 +73,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
       {cover && <div className="mt-12"><Cover project={project} preload sizes="92vw" /></div>}
 
-      <div className="mt-16 space-y-14 sm:mt-24 sm:space-y-20">
+      {story ? <Story project={project} blocks={story} /> : <div className="mt-16 space-y-14 sm:mt-24 sm:space-y-20">
         {sections.map((s, i) => (
           <Fragment key={s.title}>
             <section className="grid-12 gap-y-4">
@@ -92,7 +93,7 @@ export default async function CaseStudyPage({ params }: Props) {
         ))}
         {design && <Figure image={{ ...design, caption: "The homepage in Figma" }} />}
         {gallery.slice(1).map((image) => <Figure key={image.src} image={image} />)}
-      </div>
+      </div>}
 
       <p className="mt-24 border-t border-line pt-8 sm:mt-32">
         <span className="block text-soft">Next project</span>
