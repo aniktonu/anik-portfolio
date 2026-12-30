@@ -179,17 +179,24 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
 .open { overflow: hidden; border-radius: 0.75rem; }
 
 /* Selected work: two columns. The right one starts lower and drifts up a little faster as you scroll. */
-.works { display: grid; gap: 4.5rem 2rem; margin-top: clamp(2.5rem, 4vw, 4rem); }
+.works { display: grid; gap: 4rem 2rem; margin-top: clamp(2.5rem, 5vw, 5rem); }
 .work { position: relative; }
 .shot { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 0.75rem; }
 .shot img { transition: scale 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .group:hover .shot img { scale: 1.025; }
 .group:hover .btn { background-size: 100% 100%; color: var(--page); }
-.work-top { display: flex; justify-content: space-between; gap: 1.5rem; margin-top: 1.5rem; }
-.work-tags { display: grid; flex: none; align-content: start; text-align: right; }
-@media (min-width: 40rem) {
-  .works { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6rem clamp(2rem, 4vw, 4rem); }
-  .work-more { align-self: center; }
+.work:has(a:focus-visible) .shot { outline: 3px solid var(--accent); outline-offset: 4px; }
+.work-name { margin-top: 1.5rem; }
+.work-summary { margin-top: 0.75rem; max-width: 48ch; }
+.work-button { width: fit-content; margin-top: 1.25rem; }
+@media (min-width: 64rem) {
+  .work.group { display: grid; grid-template-columns: 1fr auto; column-gap: 1.25rem; align-content: start; }
+  .work.group .shot, .work-summary { grid-column: 1 / -1; }
+  .work-button { grid-row: 2; grid-column: 2; margin-top: 1.5rem; height: fit-content; }
+}
+@media (min-width: 48rem) {
+  .works { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(4.5rem, 7vw, 7rem) clamp(1.75rem, 4vw, 4rem); }
+  .work-more { align-self: end; }
 }
 
 /* Each cover: a soft tint with thin lines, made from one hue */
@@ -346,11 +353,11 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
     /* Projects fade in softly as you reach them */
     .work { animation: work-in linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
     @keyframes work-in { from { opacity: 0; transform: translateY(2rem); } }
-    @media (min-width: 40rem) {
+    @media (min-width: 48rem) {
       .works { view-timeline: --works; }
       .work:nth-child(even) { animation: work-in linear both, drift linear both; animation-timeline: view(), --works; animation-range: entry 0% entry 45%, cover; }
     }
-    @keyframes drift { from { translate: 0 11rem; } to { translate: 0 -5rem; } }
+    @keyframes drift { from { translate: 0 clamp(5rem, 11vw, 11rem); } to { translate: 0 -3rem; } }
 
     .process { view-timeline: --process; }
     .process li::after { animation: fill-down linear both; animation-timeline: --process; animation-range: cover calc(18% + var(--at) * 9%) cover calc(27% + var(--at) * 9%); }

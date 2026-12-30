@@ -55,16 +55,17 @@ export default function Home() {
 
       <section id="work" className="wrap pt-20 sm:pt-28">
         <h2 className="title">Selected work</h2>
+        <p className="lead mt-5 max-w-[46ch] text-soft">Websites, web applications and a mobile app. Some I designed, some I also built.</p>
         <div className="works">
           {projects.filter((p) => p.onHome !== false).map((p) => (
             <article key={p.slug} className="work group">
-              <Thumb project={p} sizes="(min-width: 640px) 46vw, 92vw" />
-              <div className="work-top">
+              <Thumb project={p} sizes="(min-width: 768px) 46vw, 92vw" />
+              <div className="work-name">
                 <h3 className="heading"><Link href={`/work/${p.slug}`} className="after:absolute after:inset-0">{p.name}</Link></h3>
-                <p className="work-tags text-soft"><span>{p.did}</span>{p.years && <span className="tabular-nums">{p.years}</span>}</p>
+                <p className="mt-2 font-semibold tabular-nums">{p.did}{p.years && <>, <span className="whitespace-nowrap">{p.years}</span></>}</p>
               </div>
-              <p className="mt-3 max-w-[46ch] text-soft">{p.summary}</p>
-              <span aria-hidden className="btn btn-small mt-6">View project</span>
+              <p className="work-summary text-soft">{p.summary}</p>
+              <span aria-hidden className="work-button btn btn-small">View project</span>
             </article>
           ))}
           <div className="work work-more">
