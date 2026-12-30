@@ -65,6 +65,10 @@ body { background: var(--page); color: var(--ink); -webkit-font-smoothing: antia
   .link:hover { text-decoration-thickness: 3px; }
 }
 
+/* Highlighted words: what I do in the opening, and my role on each project */
+.key { font-weight: 600; color: var(--ink); }
+.role { font-weight: 600; color: var(--accent); }
+
 /* Day and night versions of a screen */
 :root[data-theme="dark"] .only-day, :root:not([data-theme="dark"]) .only-night { display: none; }
 
