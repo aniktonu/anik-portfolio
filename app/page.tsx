@@ -53,27 +53,24 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="work" className="soft">
-        <div className="wrap py-20 sm:py-28">
-          <h2 className="title">Selected work</h2>
-          <div className="works">
-            {projects.filter((p) => p.onHome !== false).map((p, i) => (
-              <article key={p.slug} className="work group">
-                <Thumb project={p} sizes={i === 0 ? "92vw" : "(min-width: 640px) 46vw, 92vw"} />
-                <div className="work-text">
-                  <div>
-                    <h3 className="work-name">
-                      <Link href={`/work/${p.slug}`} className="after:absolute after:inset-0">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12" /></svg>
-                        <span>{p.name}</span>
-                      </Link>
-                    </h3>
-                    <p className="mt-2 max-w-[44ch] text-soft">{p.summary}</p>
-                  </div>
-                  <p className="work-tags text-soft"><span>{p.did}</span>{p.years && <span>{p.years}</span>}</p>
-                </div>
-              </article>
-            ))}
+      <section id="work" className="wrap pt-20 sm:pt-28">
+        <h2 className="title">Selected work</h2>
+        <div className="works">
+          {projects.filter((p) => p.onHome !== false).map((p) => (
+            <article key={p.slug} className="work group">
+              <Thumb project={p} sizes="(min-width: 640px) 46vw, 92vw" />
+              <div className="work-top">
+                <h3 className="heading"><Link href={`/work/${p.slug}`} className="after:absolute after:inset-0">{p.name}</Link></h3>
+                <p className="work-tags text-soft"><span>{p.did}</span>{p.years && <span className="tabular-nums">{p.years}</span>}</p>
+              </div>
+              <p className="mt-3 max-w-[46ch] text-soft">{p.summary}</p>
+              <span aria-hidden className="btn btn-small mt-6">View project</span>
+            </article>
+          ))}
+          <div className="work work-more">
+            <h3 className="heading">Want the short version?</h3>
+            <p className="mt-3 max-w-[40ch] text-soft">My CV covers my experience, skills and main projects on one page.</p>
+            <a href="#cv" className="btn btn-solid mt-6">Get my CV</a>
           </div>
         </div>
       </section>

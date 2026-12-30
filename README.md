@@ -54,6 +54,6 @@ If a project's website has a dark mode, add `cover-night.webp` next to `cover.we
 
 ## Home page pictures
 
-Each project on the home page shows its real screen on a laptop or phone (`components/thumb.tsx`). The picture is `public/projects/<slug>/thumb.webp`, at 4:3 and 1600 px wide. The first project uses a wide 2:1 picture, 2200 px wide.
+Each project on the home page shows its real screen on a laptop or phone (`components/thumb.tsx`). The picture is `public/projects/<slug>/thumb.webp`, at 4:3 and 1600 px wide.
 
 A project page with no cover shows a line drawing from `components/art.tsx`.

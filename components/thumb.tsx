@@ -6,5 +6,5 @@ import { projectImages } from "@/lib/images";
 export function Thumb({ project, sizes }: { project: Project; sizes: string }) {
   const { thumb } = projectImages(project.slug, project.name);
   if (!thumb) return null;
-  return <div className="shot"><Image fill sizes={sizes} src={thumb.src} alt={thumb.alt} className="object-cover" /></div>;
+  return <div className="shot"><Image fill quality={90} sizes={sizes} src={thumb.src} alt={thumb.alt} className="object-cover" /></div>;
 }
