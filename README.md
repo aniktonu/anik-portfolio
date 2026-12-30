@@ -54,6 +54,6 @@ If a project's website has a dark mode, add `cover-night.webp` next to `cover.we
 
 ## Home page pictures
 
-Each project on the home page has the same quiet board (`components/thumb.tsx`). Add `still.webp` to `public/projects/<slug>/`: the studio picture, 3:2 and 1536 px wide or larger, with the object in the middle. `still-day.webp` is an optional day version. The real screen fades in over it on hover. That screen is `thumb.webp`, 16:10 and 1400 px wide or larger, with an optional `thumb-night.webp`. For an app, use `thumb-phones.webp`: two phones side by side on a transparent background.
+Each project on the home page shows a real screen on the same quiet board (`components/thumb.tsx`). Add `thumb.webp` to `public/projects/<slug>/`, at 16:10 and 1400 px wide or larger. The bottom edge is cut slightly. `thumb-night.webp` is an optional night version. For an app, use `thumb-phones.webp`: two phones side by side on a transparent background.
 
-A project with no still file shows its real screen, straight and uncropped. A project page with no cover shows a line drawing from `components/art.tsx`.
+A project page with no cover shows a line drawing from `components/art.tsx`.

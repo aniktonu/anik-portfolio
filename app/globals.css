@@ -188,24 +188,22 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
 .soft { background: var(--soft-bg); }
 .works { display: grid; gap: 3.5rem 2rem; margin-top: clamp(2.5rem, 4vw, 4rem); }
 .work { position: relative; }
-.work-art { overflow: hidden; border-radius: 0.75rem; aspect-ratio: 3 / 2; }
+.work-art { overflow: hidden; border-radius: 0.75rem; aspect-ratio: 5 / 3; }
 .work-text { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; margin-top: 1.35rem; }
 .work-text p { flex: none; }
 .board { position: relative; width: 100%; height: 100%; container-type: size; background: radial-gradient(75% 85% at 50% 45%, var(--board-light), var(--board)); }
-.still, .board-screen { position: absolute; inset: 0; transition: opacity 0.6s ease-out, scale 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.board-screen { display: grid; place-items: center; }
-.shot { position: relative; height: 74cqh; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 0.5rem; box-shadow: 0 0 0 1px rgb(127 127 127 / 0.18), 0 1.5rem 3.5rem -1rem rgb(0 0 0 / 0.35); }
-.shot-phones { height: 86cqh; overflow: visible; border-radius: 0; box-shadow: none; }
-.has-still .board-screen { opacity: 0; scale: 0.98; background: radial-gradient(75% 85% at 50% 45%, var(--board-light), var(--board)); }
+/* The screen rises from the bottom edge. Its colors are a little quieter until you point at it. */
+.shot { position: absolute; top: 9cqw; left: 6cqw; width: 88cqw; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 0.6rem; box-shadow: 0 0 0 1px rgb(127 127 127 / 0.2), 0 1.5rem 3.5rem -0.5rem rgb(0 0 0 / 0.35); transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s ease-out; }
+.shot-phones { left: 0; right: 0; width: auto; height: 118cqh; margin-inline: auto; overflow: visible; border-radius: 0; box-shadow: none; }
 @media (hover: hover) {
-  .group:hover .has-still .board-screen { opacity: 1; scale: 1; }
-  .group:hover .board:not(.has-still) .board-screen { scale: 1.02; }
+  .shot { filter: saturate(0.78) brightness(0.96); }
+  .group:hover .shot, .group:has(a:focus-visible) .shot { filter: none; transform: translateY(-1.6cqw); }
 }
-.group:has(a:focus-visible) .has-still .board-screen { opacity: 1; scale: 1; }
 @media (min-width: 40rem) {
   .works { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 5rem; }
   .work:first-child { grid-column: 1 / -1; }
   .work:first-child .work-art { aspect-ratio: 2 / 1; }
+  .work:first-child .shot { top: 7cqw; left: 14cqw; width: 72cqw; }
 }
 
 /* Each cover: a soft tint with thin lines, made from one hue */

@@ -26,8 +26,7 @@ function describe(file: string) {
 /**
  * Finds a project's images when the site is built.
  * page-design.*, page-live.* and page-phone.* are whole pages for the "Figma to live" section.
- * still.* is the studio picture on the home page, still-day.* its day version. The screen fades in over it on hover.
- * thumb.* is the screen on the home page, thumb-night.* its night version, thumb-phones.* cut-out phones for an app.
+ * thumb.* is the picture on the home page, thumb-night.* its night version, thumb-phones.* cut-out phones for an app.
  * cover.* is the large picture. design.* is the same page in Figma. cover-night.* is used in night mode. Every other image goes in the gallery, in name order.
  */
 export function projectImages(slug: string, name: string) {
@@ -45,16 +44,9 @@ export function projectImages(slug: string, name: string) {
     const file = thumbs.find((f) => f.toLowerCase().startsWith(start));
     return file ? read(folder, file, alt) : null;
   };
-  const stills = files.filter((f) => /^still(-day)?\./i.test(f));
-  const still = (start: string) => {
-    const file = stills.find((f) => f.toLowerCase().startsWith(start));
-    return file ? read(folder, file, "") : null;
-  };
   const night = files.find((f) => /^cover-night\./i.test(f));
   const design = files.find((f) => /^design\./i.test(f));
   return {
-    still: still("still."),
-    stillDay: still("still-day."),
     thumb: thumb("thumb.", `A screen from ${name}`),
     thumbNight: thumb("thumb-night.", `A screen from ${name} in night mode`),
     thumbPhones: thumb("thumb-phones.", `Two phone screens from ${name}`),
@@ -67,7 +59,7 @@ export function projectImages(slug: string, name: string) {
     night: night ? read(folder, night, `${name} cover in night mode`) : null,
     cover: cover ? read(folder, cover, `${name} cover`) : null,
     gallery: files
-      .filter((f) => f !== cover && f !== night && f !== design && !pages.includes(f) && !thumbs.includes(f) && !stills.includes(f))
+      .filter((f) => f !== cover && f !== night && f !== design && !pages.includes(f) && !thumbs.includes(f))
       .map((f) => ({ ...read(folder, f, `${name}: ${describe(f)}`), caption: describe(f) })),
   };
 }
