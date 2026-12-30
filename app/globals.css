@@ -142,48 +142,20 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
 [data-theme="dark"] .mode-knob { translate: 1.98rem 0; }
 [data-theme="dark"] .mode svg:last-child, :root:not([data-theme="dark"]) .mode svg:first-of-type { color: var(--page); }
 
-/* Hero: the name is one line across the page, and the portrait stands in front of it */
-.hero { position: relative; display: flex; flex-direction: column; overflow: clip; }
-.hero-name { font-size: 18.4vw; font-weight: 600; line-height: 0.9; letter-spacing: -0.06em; margin-top: 1.25rem; }
-.mask { display: inline-block; overflow: clip; overflow-clip-margin: 0.04em; padding: 0.06em 0.05em 0.12em 0; margin: -0.06em -0.05em -0.12em 0; }
+/* Opening: the role in large type fills the first screen, and the portrait is a small window inside it */
+.hero { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; min-height: calc(100svh - 4.25rem); padding-block: clamp(1.5rem, 5svh, 4rem) clamp(1.75rem, 5svh, 3.5rem); overflow-x: clip; }
+.hero-title { font-size: clamp(2rem, min(12.4vw, 18svh), 10.6rem); font-weight: 600; line-height: 1; letter-spacing: -0.055em; margin-block: auto; }
+.hero-line { display: block; white-space: nowrap; }
+.mask { display: inline-block; overflow: clip; overflow-clip-margin: 0.04em; padding: 0.06em 0.05em 0.14em 0; margin: -0.06em -0.05em -0.14em 0; }
 .rise { display: inline-block; }
-.hero-photo { position: relative; z-index: 1; width: min(62%, 17rem); margin: -3.5vw auto 0; }
-.hero-photo::before {
-  content: "";
-  position: absolute;
-  inset: 8% -45% 0;
-  z-index: -1;
-  background: radial-gradient(closest-side, var(--glow), transparent);
-  opacity: 0.6;
-}
-.hero-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  filter: saturate(0.85);
-}
-[data-theme="dark"] .hero-photo img { filter: saturate(0.85) brightness(0.86); }
-.hero-role { font-stretch: 112%; font-size: clamp(1.9rem, 2.9vw, 2.9rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
-/* By day the shirt has soft edges and stands on a thin line. */
-:root:not([data-theme="dark"]) .hero-photo img { mask: linear-gradient(90deg, transparent 1%, #000 9% 91%, transparent 99%), linear-gradient(#000 62%, transparent 62%); }
-:root:not([data-theme="dark"]) .hero-photo::after { content: ""; position: absolute; right: -8%; bottom: 0; left: -8%; height: 1px; background: linear-gradient(90deg, transparent, var(--line) 20% 80%, transparent); }
-/* At night the shirt fades into the page. */
-[data-theme="dark"] .hero-photo img { mask: linear-gradient(90deg, transparent, #000 14% 86%, transparent), linear-gradient(#000 62%, transparent 62%); }
-.hero-left { position: relative; z-index: 2; margin-top: 1.75rem; }
-.hero-right { position: relative; z-index: 2; margin: 1rem 0 4rem; color: var(--soft); }
-.hero-right .btn:not(.btn-solid) { color: var(--ink); }
-.hero-right .btn:not(.btn-solid):hover { color: var(--page); }
-@media (min-width: 48rem) {
-  .hero-name { display: flex; justify-content: space-between; margin-top: clamp(0.5rem, 3svh, 2.5rem); font-size: min(9.75vw, 8.75rem); letter-spacing: -0.05em; white-space: nowrap; }
-}
-@media (min-width: 75rem) {
-  /* The photo is small, and the top of Selected work shows below. The name sits just behind the hair at any size. */
-  .hero { --photo: min(58svh, 33vw, 30.5rem); height: calc(84svh - 4.25rem); min-height: calc(var(--photo) + 8vw); max-height: 52rem; }
-  .hero-name { position: absolute; right: clamp(1.25rem, 4vw, 4rem); left: clamp(1.25rem, 4vw, 4rem); bottom: calc(var(--photo) - min(2.4vw, 2.2rem)); margin: 0; }
-  .hero-photo { position: absolute; bottom: 0; left: 50%; width: auto; height: var(--photo); aspect-ratio: 940 / 1100; margin: 0; translate: -50% 0; }
-  .hero-left, .hero-right { position: absolute; bottom: clamp(1.5rem, 5svh, 3.5rem); margin: 0; }
-  .hero-left { width: min(31vw, 28rem); }
-  .hero-right { right: clamp(1.25rem, 4vw, 4rem); width: min(24vw, 21rem); }
+.hero-photo { display: inline-block; position: relative; width: 1.55em; height: 0.76em; margin-inline: 0.04em 0.06em; overflow: hidden; border-radius: 99px; vertical-align: -0.03em; background: var(--line); }
+[data-theme="dark"] .hero-photo { background: var(--glow); }
+.hero-photo img { position: absolute; top: 5%; left: 50%; width: 71%; max-width: none; height: auto; translate: -50% 0; }
+.hero-foot { display: grid; gap: 1.75rem; padding-top: clamp(1.25rem, 3svh, 2rem); border-top: 1px solid var(--line); }
+.hero-foot .lead { max-width: 58ch; }
+@media (min-width: 48rem) { .hero-title { font-size: min(11.6vw, 18svh, 10.6rem); } }
+@media (min-width: 64rem) {
+  .hero-foot { grid-template-columns: 1fr auto; align-items: end; gap: 4rem; }
 }
 
 .open { overflow: hidden; border-radius: 0.75rem; }
@@ -345,17 +317,18 @@ li:last-child > .cv { border-bottom: 1px solid var(--line); }
   /* First screen */
   .rise { animation: rise 1s cubic-bezier(0.2, 0.75, 0.15, 1) var(--d) backwards; }
   .appear { animation: appear 0.9s ease-out var(--d) backwards; }
-  .hero-photo img { animation: step-in 1.2s cubic-bezier(0.2, 0.75, 0.15, 1) 0.2s backwards; }
+  .hero-photo { animation: open-window 1s cubic-bezier(0.2, 0.75, 0.15, 1) 0.45s backwards; }
   @keyframes rise { from { transform: translateY(110%); } }
   @keyframes appear { from { opacity: 0; } }
-  @keyframes step-in { from { opacity: 0; transform: translateY(5%); } }
+  @keyframes open-window { from { width: 0; margin-inline: 0; } }
 
   /* Scroll effects. They follow the scroll position with CSS only, so scrolling stays smooth. */
   @supports (animation-timeline: view()) {
-    .hero-name { animation: name-up linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
-    .hero-photo { animation: photo-near linear both; animation-timeline: scroll(root); animation-range: 0 90vh; transform-origin: 50% 100%; }
-    @keyframes name-up { to { transform: translateY(35%); opacity: 0.25; } }
-    @keyframes photo-near { to { transform: scale(1.09); } }
+    /* The three lines slide gently apart as you leave the first screen. */
+    .hero-line { animation: slide-line linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+    .hero-line:nth-of-type(2) { --slide: -4vw; }
+    .hero-line:last-child { --slide: 7vw; }
+    @keyframes slide-line { to { transform: translateX(var(--slide, 3vw)); opacity: 0.35; } }
 
     .open { animation: open linear both; animation-timeline: view(); animation-range: entry 10% cover 38%; }
     @keyframes open { from { clip-path: inset(14% 9% round 1.5rem); } to { clip-path: inset(0 round 0.75rem); } }

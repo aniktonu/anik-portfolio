@@ -31,29 +31,28 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
 
       <section className="hero wrap">
-        <h1 className="hero-name wide">
-          <span className="mask"><span className="rise" style={delay(0.05)}>Anik</span></span>{" "}
-          <span className="mask"><span className="rise" style={delay(0.13)}>Hasan</span></span>{" "}
-          <span className="mask"><span className="rise" style={delay(0.21)}>Ahmed</span></span>
+        <h1 className="hero-title wide">
+          <span className="sr-only">Anik Hasan Ahmed, </span>
+          <span className="hero-line"><span className="mask"><span className="rise" style={delay(0.05)}>UI/UX Designer</span></span></span>{" "}
+          <span className="hero-line">
+            <span className="mask"><span className="rise" style={delay(0.14)}>and</span></span>{" "}
+            {portrait && (
+              <span className="hero-photo"><Image src={portrait.src} alt="" width={portrait.width} height={portrait.height} preload sizes="22rem" /></span>
+            )}{" "}
+            <span className="mask"><span className="rise" style={delay(0.2)}>Web</span></span>
+          </span>{" "}
+          <span className="hero-line"><span className="mask"><span className="rise" style={delay(0.28)}>Developer</span></span></span>
         </h1>
-        {portrait && (
-          <div className="hero-photo">
-            <Image src={portrait.src} alt={portrait.alt} width={portrait.width} height={portrait.height} preload sizes="(min-width: 1200px) 27rem, 19rem" />
-          </div>
-        )}
-        <div className="hero-left appear" style={delay(0.55)}>
-          <p className="hero-role">UI/UX Designer and Web Developer</p>
-        </div>
-        <div className="hero-right appear" style={delay(0.7)}>
-          <p>I design interfaces, develop websites and write project documentation. Some projects need one of these, some need all three. I’ve worked at Intellier Limited in Bangladesh since 2022.</p>
-          <div className="mt-6 flex flex-wrap gap-3">
+        <div className="hero-foot appear" style={delay(0.7)}>
+          <p className="lead text-soft"><span className="text-ink">I’m Anik Hasan Ahmed.</span> I design interfaces, develop websites and write project documentation. Some projects need one of these, some need all three. I’ve worked at Intellier Limited in Bangladesh since 2022.</p>
+          <div className="flex flex-wrap gap-3">
             <a href="#work" className="btn btn-solid">See my work</a>
             <a href="#cv" className="btn">Get my CV</a>
           </div>
         </div>
       </section>
 
-      <section id="work" className="wrap pt-16 sm:pt-20">
+      <section id="work" className="wrap pt-20 sm:pt-28">
         <h2 className="title">Selected work</h2>
         <p className="lead mt-5 max-w-[46ch] text-soft">Websites, web applications and a mobile app. Some I designed, some I also built.</p>
         <div className="works">
