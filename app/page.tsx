@@ -44,7 +44,7 @@ export default function Home() {
           <span className="hero-line"><span className="mask"><span className="rise" style={delay(0.28)}>Developer</span></span></span>
         </h1>
         <div className="hero-foot appear" style={delay(0.7)}>
-          <p className="lead text-soft"><span className="text-ink">I’m Anik Hasan Ahmed.</span> I <strong className="key">design interfaces</strong> and <strong className="key">develop websites</strong>. For some projects I also <strong className="key">write the content</strong>, and I’ve written <strong className="key">SRS documents</strong> and user manuals. I’ve worked at Intellier Limited in Bangladesh since 2022.</p>
+          <p className="lead text-soft"><span className="text-ink">I’m Anik Hasan Ahmed.</span> I <strong className="key">design interfaces</strong> and <strong className="key">develop websites</strong>. For some projects I also <strong className="key">write the content</strong>, and I’ve written <strong className="key">SRS documents</strong> and user manuals.</p>
           <div className="flex flex-wrap gap-3">
             <a href="#work" className="btn btn-solid">See my work</a>
             <a href="#cv" className="btn">Get my CV</a>
